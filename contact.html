@@ -1,0 +1,75 @@
+---
+layout: page
+title: "Décrire votre projet"
+permalink: /contact/
+description: "Contactez Ancre pour un projet de site Jekyll : quelques lignes sur votre activité et votre besoin suffisent. Réponse par e-⁠mail."
+intro: "Quelques lignes suffisent pour commencer : votre activité, ce que le site doit permettre, et si vous avez déjà un site."
+no_cta: true
+---
+{%- assign solutions = site.solutions | sort: "order" -%}
+
+<section class="section">
+  <div class="container contact">
+
+    <div>
+      {%- if jekyll.environment != "production" and site.contact.form_action contains "REMPLACER" %}
+      <p class="notice"><strong>Aperçu local :</strong> le formulaire n’enverra rien tant que l’adresse du service de formulaire n’est pas renseignée dans <code>_config.yml</code> (rubrique <code>contact</code>). Voir le fichier README.</p>
+      {%- endif %}
+      <p class="form__legend">Tous les champs sont obligatoires, sauf ceux marqués « facultatif ».</p>
+
+      <form class="form" action="{{ site.contact.form_action }}" method="POST" accept-charset="utf-8">
+        <input type="hidden" name="_subject" value="Nouvelle demande via le site Ancre">
+        <input type="hidden" name="_next" value="{{ '/remerciement/' | absolute_url }}">
+        <p class="hp" aria-hidden="true"><label>Ne pas remplir ce champ<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="organisation">Entreprise ou organisation <span class="optional">(facultatif)</span></label>
+            <input id="organisation" name="organisation" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="solution">Type de site <span class="optional">(facultatif)</span></label>
+            <select id="solution" name="solution">
+              <option value="">Je ne sais pas encore</option>
+              {%- for s in solutions %}
+              <option value="{{ s.slug }}">{{ s.title }}</option>
+              {%- endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Votre projet</label>
+          <textarea id="message" name="message" rows="7" required aria-describedby="message-aide"></textarea>
+          <p class="field__hint" id="message-aide">Votre activité, ce que le site doit permettre, et si vous avez déjà un site.</p>
+        </div>
+
+        <p class="form__legal">Les informations saisies servent uniquement à répondre à votre demande et, si un projet en découle, à le suivre. Pour en savoir plus sur leur traitement et sur vos droits, consultez les <a href="{{ '/mentions-legales/' | relative_url }}#donnees-personnelles">mentions légales</a>.</p>
+
+        <div><button class="btn btn--primary btn--lg" type="submit">Envoyer la demande</button></div>
+      </form>
+    </div>
+
+    <aside class="contact__aside" aria-labelledby="suite-titre">
+      <h2 id="suite-titre">Après l’envoi</h2>
+      <ol class="plain-steps">
+        <li>Ancre lit votre message et vous répond par e-⁠mail.</li>
+        <li>Quelques questions peuvent suivre, pour préciser le besoin.</li>
+        <li>Si le projet convient, un devis écrit détaille les pages et les fonctions prévues. Sinon, vous saurez quel autre outil convient mieux.</li>
+      </ol>
+      <p>Votre adresse e-⁠mail ne sert qu’à répondre à votre demande et, si un projet en découle, à le suivre.</p>
+    </aside>
+
+  </div>
+</section>

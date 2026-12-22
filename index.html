@@ -1,0 +1,105 @@
+---
+layout: default
+title: "Création de sites web avec Jekyll"
+description: "Ancre crée des sites vitrines, catalogues, notices et portfolios avec Jekyll : pages rapides, rien à mettre à jour, tous les fichiers livrés. Décrivez votre projet."
+permalink: /
+home: true
+---
+{%- assign solutions = site.solutions | sort: "order" -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 id="hero-title">Des sites web qui tiennent dans le temps.</h1>
+      <p class="hero__lead">Ancre crée des sites vitrines, catalogues, notices et portfolios avec Jekyll. Les pages sont prêtes avant la visite : elles s’affichent vite, n’ont rien à mettre à jour et restent à vous.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="{{ '/contact/' | relative_url }}">Décrire votre projet</a>
+        <a class="hero__link" href="{{ '/solutions/' | relative_url }}">Voir les solutions</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__art" aria-hidden="true">
+    <div class="hero__chain"></div>
+    {% include anchor.html class="hero__anchor" viewbox="0 3 160 187" bar=true %}
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="atouts-titre">
+  <div class="container split">
+    <div class="split__head">
+      <h2 id="atouts-titre">Un site sans pièces qui s’usent</h2>
+      <p>Un site Jekyll n’a ni base de données, ni espace d’administration en ligne, ni extensions à mettre à jour. Moins de pièces mobiles, moins de pannes.</p>
+      <p><a href="{{ '/site-statique/' | relative_url }}">Comprendre ce qu’est un site statique</a></p>
+    </div>
+    <ul class="facts">
+      {%- for a in site.data.avantages %}
+      <li>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sea" aria-labelledby="solutions-titre">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="solutions-titre">Choisissez le point de départ le plus proche de votre besoin</h2>
+      <p>Chaque solution est une base de pages et de sections, adaptée ensuite à votre activité, à vos textes et à vos images.</p>
+    </div>
+    <ul class="tiles">
+      {%- for s in solutions %}
+      {% include solution-card.html solution=s %}
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="{{ '/solutions/' | relative_url }}">Voir le détail de chaque solution</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="methode-titre">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="methode-titre">De l’échange à la mise en ligne, en cinq étapes</h2>
+      <p>Chaque étape se termine par quelque chose que vous pouvez relire et valider avant de passer à la suivante.</p>
+    </div>
+    <ol class="steps steps--row">
+      {%- for m in site.data.methode %}
+      <li class="steps__item">
+        <span class="steps__mark{% if forloop.last %} steps__mark--anchor{% endif %}" aria-hidden="true">{% if forloop.last %}{% include anchor.html class="steps__icon" weight=16 %}{% else %}{{ forloop.index }}{% endif %}</span>
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.short }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="more"><a href="{{ '/methode/' | relative_url }}">Voir le détail de la méthode</a></p>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="limites-titre">
+  <div class="container split">
+    <div class="split__head">
+      <h2 id="limites-titre">Un site statique ne convient pas à tout</h2>
+      <p>Si votre projet relève de l’un de ces cas, mieux vaut le savoir avant de commencer.</p>
+    </div>
+    <div>
+      <ul class="facts facts--single">
+        <li>
+          <h3>Une boutique avec panier et paiement</h3>
+          <p>Un outil de commerce en ligne dédié est préférable. Pour quelques produits, des boutons de paiement externes restent possibles.</p>
+        </li>
+        <li>
+          <h3>Un espace réservé aux membres</h3>
+          <p>Les comptes et les contenus privés demandent un serveur.</p>
+        </li>
+        <li>
+          <h3>Un contenu qui change à la seconde</h3>
+          <p>Disponibilités, cours, tableaux de bord : les pages seraient périmées dès leur construction.</p>
+        </li>
+      </ul>
+      <p class="more"><a href="{{ '/site-statique/' | relative_url }}">Ce que Jekyll fait bien, et ce qu’il ne fait pas</a></p>
+    </div>
+  </div>
+</section>
+
+{% include cta-band.html %}

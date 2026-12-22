@@ -1,0 +1,52 @@
+---
+layout: page
+title: "Méthode"
+permalink: /methode/
+description: "Comment se déroule un projet de site avec Ancre : échange, plan, maquette, réalisation, mise en ligne. Ce que vous faites et ce que vous validez à chaque étape."
+intro: "Un projet de site suit cinq étapes. Chacune se termine par quelque chose que vous pouvez relire et valider avant de passer à la suivante."
+---
+<section class="section" data-anchors>
+  <div class="container">
+    <ol class="steps">
+      {%- for m in site.data.methode %}
+      <li class="steps__item">
+        <span class="steps__mark{% if forloop.last %} steps__mark--anchor{% endif %}" aria-hidden="true">{% if forloop.last %}{% include anchor.html class="steps__icon" weight=16 %}{% else %}{{ forloop.index }}{% endif %}</span>
+        <h2 id="etape-{{ forloop.index }}">{{ m.title }}</h2>
+        <dl class="step__rows">
+          <div>
+            <dt>Vous</dt>
+            <dd>{{ m.you }}</dd>
+          </div>
+          <div>
+            <dt>Ancre</dt>
+            <dd>{{ m.ancre }}</dd>
+          </div>
+          <div>
+            <dt>Vous validez</dt>
+            <dd>{{ m.validate }}</dd>
+          </div>
+        </dl>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container duo" data-anchors>
+    <div class="prose">
+      <h2 id="apres">Après la mise en ligne</h2>
+      <p>Le site n’a rien à mettre à jour pour continuer de fonctionner. Pour modifier un texte, deux possibilités : vous modifiez vous-même le fichier concerné, la marche à suivre vous étant expliquée à la remise, ou vous demandez la modification à Ancre.</p>
+      <p>Le délai d’un projet dépend surtout de la rapidité des échanges et de la remise des textes.</p>
+    </div>
+    <div class="prose">
+      <h2 id="besoins">Ce dont Ancre a besoin de vous</h2>
+      <ul>
+        <li>Vos textes, ou des notes à partir desquelles les rédiger</li>
+        <li>Vos photos et votre logo, en bonne définition</li>
+        <li>Les informations légales de l’entreprise : nom, numéro SIREN, adresse, hébergeur</li>
+        <li>Les accès à votre nom de domaine, s’il existe déjà</li>
+      </ul>
+    </div>
+  </div>
+</section>

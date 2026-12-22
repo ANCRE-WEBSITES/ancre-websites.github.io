@@ -1,0 +1,8 @@
+{%- assign sol = include.solution -%}
+<li class="tile">
+  <img class="tile__img" src="{{ '/assets/img/solutions/' | append: sol.svg | append: '.svg' | relative_url }}" alt="" width="320" height="220" loading="lazy" decoding="async">
+  <div class="tile__body">
+    <h3 class="tile__title"><a href="{{ sol.url | relative_url }}">{{ sol.title }}</a></h3>
+    <p class="tile__text">{{ sol.tagline }}</p>
+  </div>
+</li>

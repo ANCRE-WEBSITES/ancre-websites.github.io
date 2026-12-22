@@ -1,0 +1,7 @@
+# Menu principal (le bouton « Contact » est ajouté à part dans _includes/header.html)
+- label: Solutions
+  url: /solutions/
+- label: Méthode
+  url: /methode/
+- label: Site statique
+  url: /site-statique/

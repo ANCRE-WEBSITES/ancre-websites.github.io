@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Ancre, retour à l’accueil">{% include logo.html %}</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        {%- for item in site.data.nav %}
+        {%- assign cur = "" %}
+        {%- if page.url == item.url %}{% assign cur = ' aria-current="page"' %}{% elsif page.url contains item.url %}{% assign cur = ' aria-current="true"' %}{% endif %}
+        <li><a href="{{ item.url | relative_url }}"{{ cur }}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <a class="btn btn--ghost btn--sm" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+  </div>
+</header>

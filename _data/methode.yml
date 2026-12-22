@@ -1,0 +1,26 @@
+# Les cinq étapes d’un projet : utilisées sur l’accueil (résumé) et sur la page Méthode (détail).
+- title: Échange
+  short: "Vous décrivez votre activité, vos visiteurs et ce qu’ils doivent pouvoir faire sur le site."
+  you: "Décrivez votre activité, vos visiteurs types et le sujet de chaque page. Montrez des sites qui vous plaisent, et d’autres qui vous déplaisent."
+  ancre: "Pose les questions qui manquent, propose la solution la plus adaptée et dit si un autre outil serait préférable."
+  validate: "Le périmètre : types de pages et fonctions prévues, présentés dans un devis écrit."
+- title: Plan
+  short: "Les pages et les textes à prévoir sont listés, puis validés avant toute mise en page."
+  you: "Rassemblez les textes, photos, logo et documents qui existent déjà."
+  ancre: "Dessine l’arborescence : quelles pages, dans quel ordre, avec quels liens. Dresse la liste des contenus à fournir."
+  validate: "Le plan du site et la liste des contenus."
+- title: Maquette
+  short: "Les pages clés sont dessinées, à relire sur téléphone et sur ordinateur."
+  you: "Relisez les pages clés sur votre téléphone et sur votre ordinateur."
+  ancre: "Dessine l’accueil et une page de chaque type : mise en page, couleurs, typographie."
+  validate: "La mise en page, avant toute production en série."
+- title: Réalisation
+  short: "Le site est construit avec Jekyll, puis testé : affichage, liens, accessibilité et vitesse."
+  you: "Relisez les textes dans leur mise en page et signalez les corrections."
+  ancre: "Construit le site avec Jekyll et y place vos contenus. Teste l’affichage sur plusieurs écrans, les liens, l’accessibilité et la vitesse."
+  validate: "Le site complet, sur une adresse de test."
+- title: Mise en ligne
+  short: "Publication, nom de domaine, formulaire de contact, puis remise de tous les fichiers."
+  you: "Choisissez le nom de domaine, enregistré à votre nom."
+  ancre: "Publie le site, branche le formulaire de contact, vérifie le tout en ligne, puis vous remet tous les fichiers."
+  validate: "La mise en ligne. Les fichiers du site vous appartiennent."

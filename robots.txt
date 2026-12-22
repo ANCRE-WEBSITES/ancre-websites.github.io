@@ -1,0 +1,13 @@
+---
+layout: null
+---
+{%- if site.url contains "example" or site.contact.form_action contains "REMPLACER" -%}
+# Site en préparation : adresse ou formulaire non configuré (voir README.md).
+User-agent: *
+Disallow: /
+{%- else -%}
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+{%- endif %}

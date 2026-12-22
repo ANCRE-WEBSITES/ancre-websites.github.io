@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% include page-head.html %}
+{%- if page.prose %}
+<section class="section">
+  <div class="container container--narrow">
+    <div class="prose" data-anchors>
+{{ content }}
+    </div>
+  </div>
+</section>
+{%- else %}
+{{ content }}
+{%- endif %}
+{%- unless page.no_cta %}
+{% include cta-band.html %}
+{%- endunless %}

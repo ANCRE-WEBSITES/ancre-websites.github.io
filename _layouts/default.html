@@ -1,0 +1,20 @@
+{%- assign unconfigured = false -%}
+{%- if site.url contains "example" or site.contact.form_action contains "REMPLACER" -%}{%- assign unconfigured = true -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'fr' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+{% include banner.html %}
+{% include header.html %}
+
+<main id="contenu" tabindex="-1">
+{{ content }}
+</main>
+
+{% include footer.html %}
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

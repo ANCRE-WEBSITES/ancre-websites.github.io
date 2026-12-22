@@ -1,0 +1,22 @@
+# ==========================================================================
+#  Informations sur l’entreprise
+#  Utilisées dans le pied de page et les mentions légales : modifier ici met à
+#  jour tout le site. Les valeurs « À COMPLÉTER » doivent être remplacées avant
+#  la mise en ligne (voir README.md).
+# ==========================================================================
+name: Ancre
+
+legal_updated: "21 décembre 2026"     # à mettre à jour à chaque nouvelle version du site
+legal:
+  owner: "À COMPLÉTER : nom et prénom de l’éditeur (ou dénomination)"
+  status: "À COMPLÉTER : statut juridique (par exemple entrepreneur individuel)"
+  siren: "À COMPLÉTER"
+  address: "À COMPLÉTER : adresse postale de l’éditeur"
+  phone: ""                           # facultatif ici ; la loi demande des moyens de contact directs (voir README.md)
+  email: ""                           # idem : s’affiche dans les mentions légales s’il est renseigné
+  publication_director: "À COMPLÉTER"
+  host_name: "GitHub, Inc."           # À ADAPTER selon l’hébergeur réellement utilisé
+  host_address: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+  host_url: "https://pages.github.com"
+  host_phone: "À COMPLÉTER : numéro de téléphone de l’hébergeur"   # la loi demande aussi le téléphone de l’hébergeur
+  form_processor: "Formspree, Inc. (États-Unis)"   # À ADAPTER selon le service de formulaire choisi

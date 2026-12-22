@@ -1,0 +1,45 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == "/" %}
+{%- capture full_title %}{{ site.title }} – {{ site.tagline }}{% endcapture %}
+{%- else %}
+{%- capture full_title %}{{ page.title }} | {{ site.title }}{% endcapture %}
+{%- endif %}
+<title>{{ full_title | strip | escape }}</title>
+{%- assign meta_desc = page.description | default: page.intro | default: page.tagline | default: site.description | strip_html | normalize_whitespace | truncate: 158 %}
+<meta name="description" content="{{ meta_desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if page.noindex or unconfigured %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ full_title | strip | escape }}">
+<meta property="og:description" content="{{ meta_desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/og-image.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10283D">
+
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/archivo-ancre.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+
+{%- if page.home %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ site.title }}",
+  "url": "{{ '/' | absolute_url }}",
+  "logo": "{{ '/assets/img/logo-512.png' | absolute_url }}",
+  "description": {{ site.description | normalize_whitespace | jsonify }}
+}
+</script>
+{%- endif %}

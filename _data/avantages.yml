@@ -1,0 +1,13 @@
+# Les six atouts présentés sur l’accueil.
+- title: Rapide
+  text: "Chaque page est un fichier déjà construit. Le serveur n’a rien à calculer quand un visiteur arrive."
+- title: Sûr
+  text: "Il n’y a ni base de données ni page d’administration à attaquer : ce qui est exposé se limite à des fichiers."
+- title: Sans abonnement imposé
+  text: "Le site peut être hébergé sur des offres gratuites, comme GitHub Pages. Seul le nom de domaine se renouvelle chaque année."
+- title: À vous
+  text: "Textes, images et mise en page sont livrés dans un dossier ordinaire. N’importe quel prestataire peut le reprendre."
+- title: Lisible partout
+  text: "Téléphone, tablette ou ordinateur : la mise en page s’adapte. Contrastes, navigation au clavier et taille du texte sont vérifiés."
+- title: Prêt pour le référencement
+  text: "Titres, descriptions, plan du site et adresses lisibles sont en place dès la mise en ligne."

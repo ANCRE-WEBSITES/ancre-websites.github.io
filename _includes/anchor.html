@@ -1,0 +1,24 @@
+{%- comment -%}
+  Pictogramme de l’ancre (même dessin partout : logo, accueil, étapes).
+  Paramètres : class, weight (épaisseur du trait, 10 par défaut), bar (true = ajoute le bout de chaîne qui traverse l’anneau),
+  viewbox (« 0 0 160 200 » par défaut). La couleur suit la couleur du texte (currentColor).
+{%- endcomment -%}
+{%- assign w = include.weight | default: 10 -%}
+<svg class="{{ include.class }}" viewBox="{{ include.viewbox | default: '0 0 160 200' }}" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="{{ w }}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="65" y="8" width="30" height="42" rx="15"/>
+    <path d="M80 50V180"/>
+    <path d="M50 65H110"/>
+    <path d="M20 122C20 158 48 180 80 180C112 180 140 158 140 122"/>
+  </g>
+  <g fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+    <path d="M18 98C30 104 38 116 38 130L8 128C6 116 8 106 18 98Z"/>
+    <path d="M142 98C130 104 122 116 122 130L152 128C154 116 152 106 142 98Z"/>
+  </g>
+  {%- if include.bar %}
+  <g fill="none" stroke-linecap="round">
+    <path class="anchor__halo" d="M80 3V18" stroke-width="15"/>
+    <path d="M80 3V18" stroke="currentColor" stroke-width="{{ w }}"/>
+  </g>
+  {%- endif %}
+</svg>

@@ -1,0 +1,1584 @@
+/* ==========================================================================
+   ANCRE : feuille de style unique
+
+   Sommaire
+    1. Police et variables
+    2. Base
+    3. Mise en page
+    4. Boutons
+    5. En-tête du site
+    6. Page d’accueil : le héros (la chaîne et l’ancre)
+    7. En-tête de page
+    8. Sections et titres
+    9. Vignettes des solutions
+   10. Atouts
+   11. Étapes (méthode)
+   12. Texte courant
+   13. Tableaux
+   14. Questions fréquentes
+   15. Formulaire de contact
+   16. Page d’une solution
+   17. Bandeau d’appel
+   18. Pied de page
+   19. Utilitaires
+   20. Mouvement réduit et impression
+
+   Pour changer les couleurs, modifier uniquement les variables de la rubrique 1.
+   ========================================================================== */
+
+
+/* 1. Police et variables --------------------------------------------------- */
+
+/* Archivo : police variable (graisse 400 à 800, largeur 100 à 125 %),
+   réduite aux caractères du français, hébergée sur le site. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-ancre.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette */
+  --ink: #10283D;        /* bleu de Prusse : fonds sombres et texte */
+  --ink-2: #2C4A63;      /* bleu de Prusse éclairci : traits sur fond sombre, bordures de champs */
+  --chalk: #F3F5F2;      /* fond des pages (blanc froid) */
+  --paper: #FFFFFF;      /* sections et vignettes en blanc */
+  --sea: #DCE8E8;        /* sections bleu-gris clair */
+  --signal: #F2B705;     /* jaune : appels à l’action, repères */
+  --pale: #FFF4CC;       /* jaune très clair : colonne mise en avant, encadrés */
+  --steel: #3F5366;      /* texte secondaire sur fond clair */
+  --line: #C5D1D4;       /* filets et bordures fines */
+  --alert: #B3261E;      /* champ invalide */
+  --on-ink: #F3F5F2;     /* texte sur fond sombre */
+  --on-ink-2: #C3D1DA;   /* texte secondaire sur fond sombre */
+
+  /* Couleur du contour de focus : encre sur fond clair, jaune sur fond sombre */
+  --focus: var(--ink);
+
+  /* Typographie */
+  --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --stretch-display: 112%;   /* largeur des grands titres (125 % dès 40 em) */
+  --stretch-title: 106%;     /* largeur des titres de section (112 % dès 40 em) */
+
+  /* Mise en page */
+  --page: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 3px;
+}
+
+@media (min-width: 40em) {
+  :root {
+    --stretch-display: 125%;
+    --stretch-title: 112%;
+  }
+}
+
+
+/* 2. Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 1.1rem + 2vw, 2.5rem);
+  font-stretch: var(--stretch-title);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+/* Survol d’un lien de texte : surlignage jaune, comme au marqueur */
+a:hover {
+  background-color: var(--signal);
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  background: var(--sea);
+  font-size: 0.9em;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.devbanner {
+  margin: 0;
+  padding: 0.55rem var(--gutter);
+  background: var(--signal);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.devbanner code {
+  background: rgba(16, 40, 61, 0.12);
+}
+
+
+/* 3. Mise en page ---------------------------------------------------------- */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  width: min(100% - 2 * var(--gutter), 46rem);
+}
+
+
+/* 4. Boutons ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--shadow, var(--ink));
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background: var(--signal);
+}
+
+.btn--dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.btn--dark:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: transparent;
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--on-ink);
+  color: var(--on-ink);
+}
+
+.btn--ghost:hover {
+  background: var(--on-ink);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--ghost[aria-current] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.btn--sm {
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 1.0625rem;
+}
+
+
+/* 5. En-tête du site -------------------------------------------------------- */
+
+.site-header {
+  background: var(--ink);
+  color: var(--on-ink);
+  --focus: var(--signal);
+  --shadow: var(--on-ink);
+}
+
+.site-header__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo cta"
+    "nav nav";
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem 0.75rem;
+}
+
+.site-header .logo {
+  grid-area: logo;
+  justify-self: start;
+}
+
+.site-header .btn {
+  grid-area: cta;
+}
+
+.nav {
+  grid-area: nav;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+  margin: 0 -0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: 0.45rem 0.6rem;
+  color: var(--on-ink);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+
+.nav a:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.nav a[aria-current] {
+  box-shadow: inset 0 -3px 0 var(--signal);
+}
+
+@media (min-width: 48em) {
+  .site-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo nav cta";
+    gap: 2rem;
+    padding-block: 1.25rem;
+  }
+
+  .nav {
+    justify-self: end;
+  }
+
+  .nav ul {
+    margin-inline: 0;
+  }
+}
+
+/* Logotype : l’ancre et le mot « ancre » en minuscules */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--on-ink);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo:hover {
+  background: none;
+  color: var(--on-ink);
+}
+
+.logo__mark {
+  flex: none;
+  width: 1.5rem;
+  height: 1.875rem;
+  color: var(--signal);
+}
+
+.logo__word {
+  padding-bottom: 0.1em;
+  font-size: 1.625rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+
+/* 6. Page d’accueil : le héros ---------------------------------------------- */
+/* Une chaîne descend du haut de la page et se termine par l’ancre, qui est le
+   seul élément animé du site : une chute à l’arrivée, qui se stabilise.
+   Le dessin est fixe : la chaîne est une image répétée, collée au bas de sa
+   boîte, pour que le dernier maillon traverse toujours l’anneau de l’ancre. */
+
+.hero {
+  --s: 0.5;                                  /* échelle de l’ancre : 0,5 sur mobile */
+  --art-w: calc(160px * var(--s));
+  --focus: var(--signal);
+  --shadow: var(--on-ink);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 7vw, 6rem) clamp(4.5rem, 9vw, 8rem);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__text {
+  max-width: calc(38rem + var(--art-w) + 1.5rem);
+  padding-right: calc(var(--art-w) + 1.5rem);
+}
+
+.hero h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 1.2rem + 3.8vw, 4rem);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  color: var(--on-ink-2);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.hero__link {
+  font-weight: 600;
+}
+
+.hero__art {
+  position: absolute;
+  top: 0;
+  bottom: clamp(2.5rem, 6vw, 4.5rem);
+  right: max(var(--gutter), calc(50% - var(--page) / 2));
+  display: flex;
+  flex-direction: column;
+  width: var(--art-w);
+  transform-origin: 50% 0;
+  animation: ancre-drop 1.3s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.hero__chain {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: url("../img/chain-dark.svg") 50% 100% / 25% auto repeat-y;
+}
+
+.hero__anchor {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 160 / 187;
+  color: var(--signal);
+}
+
+/* Le trait « halo » de l’ancre reprend la couleur du fond pour que la chaîne
+   semble passer dans l’anneau. */
+.anchor__halo {
+  stroke: var(--ink);
+}
+
+@keyframes ancre-drop {
+  0%   { transform: translateY(-62%); }
+  58%  { transform: translateY(2.5%); }
+  76%  { transform: translateY(-1%); }
+  100% { transform: translateY(0); }
+}
+
+@media (min-width: 40em) {
+  .hero { --s: 0.8; }
+}
+
+@media (min-width: 64em) {
+  .hero { --s: 1.1; }
+}
+
+@media (min-width: 90em) {
+  .hero { --s: 1.25; }
+}
+
+
+/* 7. En-tête de page -------------------------------------------------------- */
+
+.page-head {
+  --focus: var(--signal);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4.25rem);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.page-head h1 {
+  max-width: 24ch;
+  font-size: clamp(1.875rem, 1.1rem + 3vw, 3.25rem);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+
+.page-head__intro {
+  max-width: 40rem;
+  margin: 1rem 0 0;
+  color: var(--on-ink-2);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  color: var(--on-ink-2);
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  content: "/" / "";
+  margin-right: 0.6rem;
+}
+
+.breadcrumb a {
+  color: var(--on-ink);
+}
+
+
+/* 8. Sections et titres ------------------------------------------------------ */
+
+.section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.section--paper {
+  background: var(--paper);
+}
+
+.section--sea {
+  background: var(--sea);
+}
+
+.section__head {
+  max-width: 44rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.section__head p {
+  margin: 1rem 0 0;
+  color: var(--steel);
+}
+
+/* Titre à gauche, contenu à droite */
+.split {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+}
+
+.split__head p {
+  margin: 1rem 0 0;
+  color: var(--steel);
+}
+
+@media (min-width: 56em) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.more {
+  margin: 2rem 0 0;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+
+/* 9. Vignettes des solutions ------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tile:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--signal);
+}
+
+.tile__img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.tile__body {
+  min-width: 0;
+}
+
+.tile__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.125rem;
+}
+
+/* Toute la vignette est cliquable, par le lien du titre */
+.tile__title a {
+  text-decoration: none;
+}
+
+.tile__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tile__title a:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.tile__title a:focus-visible {
+  outline: none;
+}
+
+.tile__title a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.tile__text {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 36em) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+
+/* 10. Atouts ------------------------------------------------------------------ */
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+}
+
+.facts h3 {
+  margin-bottom: 0.4rem;
+}
+
+.facts p {
+  margin: 0;
+  color: var(--steel);
+}
+
+@media (min-width: 40em) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  padding: 0.85rem 0 0.85rem 1.75rem;
+  border-top: 1px solid var(--ink-2);
+  position: relative;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.35rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--ink);
+}
+
+.checklist li:last-child {
+  border-bottom: 1px solid var(--ink-2);
+}
+
+.checklist--single {
+  max-width: 24rem;
+}
+
+
+/* 11. Étapes (méthode) ---------------------------------------------------------- */
+/* Une seule suite réelle : cinq étapes, reliées par une chaîne. Les repères
+   sont des disques jaunes numérotés ; le dernier, une ancre. */
+
+.steps {
+  --mark: 3rem;
+  --gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__item {
+  position: relative;
+  min-height: var(--mark);
+  padding: 0 0 var(--gap) calc(var(--mark) + 1.5rem);
+}
+
+.steps__item:last-child {
+  padding-bottom: 0;
+}
+
+.steps__mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  background: var(--signal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--chalk);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.steps__mark--anchor {
+  background: var(--ink);
+  color: var(--signal);
+}
+
+.steps__icon {
+  width: 1.3rem;
+  height: 1.62rem;
+}
+
+/* Chaîne entre deux repères : du centre d’un disque au centre du suivant */
+.steps__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--mark) / 2);
+  bottom: calc(var(--mark) / -2);
+  left: calc(var(--mark) / 2 - 1rem);
+  width: 2rem;
+  background: url("../img/chain-light.svg") 50% 0 / 100% auto repeat-y;
+}
+
+.steps__item h2,
+.steps__item h3 {
+  display: flex;
+  align-items: center;
+  min-height: var(--mark);
+  margin: 0 0 0.35rem;
+  font-size: 1.375rem;
+  font-stretch: var(--stretch-title);
+  line-height: 1.15;
+}
+
+.steps__item p {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--steel);
+}
+
+/* Détail d’une étape : ce que fait chacun, ce qui est validé */
+.step__rows {
+  max-width: 44rem;
+  margin: 0.5rem 0 0;
+}
+
+.step__rows > div {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.step__rows > div:last-child {
+  border-top: 3px solid var(--signal);
+}
+
+.step__rows dt {
+  font-weight: 700;
+}
+
+.step__rows dd {
+  margin: 0;
+  color: var(--steel);
+}
+
+@media (min-width: 40em) {
+  .step__rows > div {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+}
+
+/* Version horizontale (accueil) : repères alignés, chaîne qui les traverse */
+@media (min-width: 64em) {
+  .steps--row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+
+  .steps--row .steps__item {
+    padding: calc(var(--mark) + 1.25rem) 0 0;
+  }
+
+  .steps--row .steps__item:not(:last-child)::before {
+    top: calc(var(--mark) / 2 - 1rem);
+    bottom: auto;
+    left: calc(var(--mark) / 2);
+    width: calc(100% + 2rem);
+    height: 2rem;
+    background: url("../img/chain-light-h.svg") 0 50% / auto 100% repeat-x;
+  }
+
+  .steps--row .steps__item h3 {
+    display: block;
+    min-height: 0;
+    margin-bottom: 0.5rem;
+  }
+}
+
+
+/* 12. Texte courant -------------------------------------------------------------- */
+
+.prose {
+  max-width: 40rem;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  margin: 2.75rem 0 0.9rem;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.prose p {
+  margin: 0 0 1em;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25em;
+  padding: 0;
+  list-style: none;
+}
+
+.prose li {
+  position: relative;
+  margin-bottom: 0.5rem;
+  padding-left: 1.6rem;
+}
+
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.72em;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--ink);
+}
+
+.prose ol {
+  counter-reset: item;
+}
+
+.prose ol > li {
+  counter-increment: item;
+}
+
+.prose ol > li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.prose a {
+  text-decoration: underline;
+}
+
+.container--narrow > .prose {
+  max-width: none;
+}
+
+.container--narrow > h2 + .prose {
+  margin-top: 1.25rem;
+}
+
+.duo {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+}
+
+@media (min-width: 48em) {
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Lien « # » ajouté par main.js à côté des titres de section */
+.anchor-link {
+  margin-left: 0.4em;
+  color: var(--steel);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+h2:hover .anchor-link,
+.anchor-link:focus {
+  opacity: 1;
+}
+
+
+/* 13. Tableaux -------------------------------------------------------------------- */
+
+/* Sur un écran très étroit, le tableau défile horizontalement plutôt que de
+   déborder de la page ; main.js le rend alors accessible au clavier. */
+.table-wrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.compare,
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compare {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.compare caption {
+  padding-bottom: 0.9rem;
+  color: var(--steel);
+  font-size: 0.875rem;
+  text-align: left;
+  caption-side: bottom;
+  padding-top: 0.9rem;
+}
+
+.compare th,
+.compare td {
+  padding: 0.85rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+
+.compare thead th {
+  border-bottom: 3px solid var(--ink);
+  vertical-align: bottom;
+  font-weight: 800;
+}
+
+.compare tbody th {
+  width: 26%;
+  font-weight: 700;
+}
+
+.compare td:last-child,
+.compare thead th:last-child {
+  background: var(--pale);
+}
+
+.compare td:last-child {
+  font-weight: 600;
+}
+
+@media (max-width: 39.99em) {
+  .compare {
+    font-size: 0.875rem;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0.7rem 0.5rem;
+  }
+
+  .compare tbody th {
+    width: 28%;
+  }
+}
+
+@media (min-width: 40em) {
+  .compare {
+    font-size: 1rem;
+  }
+
+  .compare th,
+  .compare td {
+    padding-inline: 1rem;
+  }
+}
+
+.legal-table {
+  margin: 0 0 1.25em;
+  font-size: 1rem;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 0.7rem 0.5rem 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.legal-table th {
+  width: 40%;
+  font-weight: 700;
+}
+
+@media (min-width: 40em) {
+  .legal-table th {
+    width: 14rem;
+  }
+}
+
+
+/* 14. Questions fréquentes ----------------------------------------------------------- */
+
+.faq__list {
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.faq details {
+  border-top: 1px solid var(--ink);
+}
+
+.faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  background: none;
+}
+
+/* Plus quand c’est fermé, moins quand c’est ouvert */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2em;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat;
+}
+
+.faq details[open] summary::after {
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat;
+}
+
+.faq__answer {
+  max-width: 38rem;
+  padding: 0 2.75rem 1.4rem 0;
+}
+
+.faq__answer p {
+  margin: 0;
+  color: var(--steel);
+}
+
+
+/* 15. Formulaire de contact -------------------------------------------------------------- */
+
+.contact {
+  display: grid;
+  gap: 3rem 4rem;
+}
+
+@media (min-width: 56em) {
+  .contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+  }
+}
+
+.notice {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--pale);
+  border-left: 5px solid var(--signal);
+  font-size: 0.9375rem;
+}
+
+.form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 40rem;
+}
+
+.form__legend {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  color: var(--steel);
+}
+
+.form__row {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40em) {
+  .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.optional {
+  color: var(--steel);
+  font-weight: 400;
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--paper);
+  border: 2px solid var(--ink-2);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field select {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M1.5 1.5 8 8l6.5-6.5' fill='none' stroke='%2310283D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 0.9rem auto;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--ink);
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--alert);
+}
+
+.field__hint {
+  margin: 0.4rem 0 0;
+  color: var(--steel);
+  font-size: 0.9rem;
+}
+
+.form__legal {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.9rem;
+}
+
+/* Champ piège pour les robots : invisible, hors de la navigation au clavier */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact__aside {
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--ink);
+}
+
+.contact__aside h2 {
+  font-size: 1.375rem;
+}
+
+.contact__aside p {
+  margin: 1rem 0 0;
+  color: var(--steel);
+}
+
+.plain-steps {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.plain-steps li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 2.6rem;
+  counter-increment: etape;
+}
+
+.plain-steps li::before {
+  content: counter(etape);
+  position: absolute;
+  top: 0.05rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--signal);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+
+/* 16. Page d’une solution ------------------------------------------------------------------ */
+
+.solution {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+
+@media (min-width: 56em) {
+  .solution {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+
+  .solution__aside {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.solution__pic {
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.solution__note {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--steel);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+
+/* 17. Bandeau d’appel ------------------------------------------------------------------------- */
+
+.cta-band {
+  --shadow: var(--ink);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.cta-band h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  font-weight: 800;
+}
+
+.cta-band p {
+  max-width: 36rem;
+  margin: 0;
+}
+
+
+/* 18. Pied de page -------------------------------------------------------------------------------- */
+
+.site-footer {
+  --focus: var(--signal);
+  --shadow: var(--on-ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.footer__grid {
+  display: grid;
+  gap: 2.5rem 3rem;
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 48em) {
+  .footer__grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+}
+
+.footer__brand p {
+  max-width: 24rem;
+  color: var(--on-ink-2);
+}
+
+.footer__brand .logo {
+  margin-bottom: 1rem;
+}
+
+.footer__title {
+  margin: 0 0 0.75rem;
+  color: var(--signal);
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+.footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__list li + li {
+  margin-top: 0.35rem;
+}
+
+.footer__list a {
+  color: var(--on-ink);
+  text-decoration: none;
+}
+
+.footer__list a:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.footer__bottom {
+  border-top: 1px solid var(--ink-2);
+}
+
+.footer__bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 2rem;
+  padding-block: 1.25rem;
+  color: var(--on-ink-2);
+  font-size: 0.875rem;
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+.footer__proof strong {
+  color: var(--on-ink);
+}
+
+
+/* 19. Utilitaires ------------------------------------------------------------------------------------ */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* 20. Mouvement réduit et impression ------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .tile:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .site-header .nav,
+  .site-header .btn,
+  .hero__art,
+  .cta-band,
+  .site-footer .footer__grid,
+  .skip-link,
+  .devbanner {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .hero,
+  .page-head,
+  .section--paper,
+  .section--sea {
+    background: none;
+    color: #000;
+  }
+
+  .hero h1,
+  .page-head h1,
+  .hero__lead,
+  .page-head__intro {
+    color: #000;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

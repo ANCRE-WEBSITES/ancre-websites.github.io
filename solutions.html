@@ -1,0 +1,33 @@
+---
+layout: page
+title: "Solutions"
+permalink: /solutions/
+description: "Les types de sites Jekyll proposés par Ancre : vitrine, catalogue, documentation, portfolio, blog, association… Choisissez le plus proche de votre besoin."
+intro: "Les types de sites proposés, tous construits avec Jekyll. Choisissez le plus proche de votre besoin : chaque page détaille ce que le site contient et ce que vous pouvez modifier vous-même."
+---
+{%- assign solutions = site.solutions | sort: "order" -%}
+
+<section class="section" aria-labelledby="toutes-titre">
+  <div class="container">
+    <h2 id="toutes-titre" class="visually-hidden">Toutes les solutions</h2>
+    <ul class="tiles">
+      {%- for s in solutions %}
+      {% include solution-card.html solution=s %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sea" aria-labelledby="options-titre">
+  <div class="container split">
+    <div class="split__head">
+      <h2 id="options-titre">Options à ajouter à toute solution</h2>
+      <p>Une fonction qui n’est pas dans cette liste ? Demandez : beaucoup de choses sont possibles dans un site statique, et ce qui ne l’est pas sera dit clairement.</p>
+    </div>
+    <ul class="checklist">
+      {%- for o in site.data.options %}
+      <li>{{ o }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

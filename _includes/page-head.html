@@ -1,0 +1,17 @@
+{%- assign lead = page.intro | default: page.tagline -%}
+<section class="page-head" aria-labelledby="page-title">
+  <div class="container">
+    {%- if include.breadcrumb %}
+    <nav aria-label="Fil d’Ariane">
+      <ol class="breadcrumb">
+        <li><a href="{{ '/solutions/' | relative_url }}">Solutions</a></li>
+        <li aria-current="page">{{ page.title }}</li>
+      </ol>
+    </nav>
+    {%- endif %}
+    <h1 id="page-title">{{ page.title }}</h1>
+    {%- if lead %}
+    <p class="page-head__intro">{{ lead }}</p>
+    {%- endif %}
+  </div>
+</section>

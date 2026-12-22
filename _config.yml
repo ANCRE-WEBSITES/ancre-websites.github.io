@@ -1,0 +1,52 @@
+# ==========================================================================
+#  ANCRE — configuration du site (Jekyll, compatible GitHub Pages)
+#  Après toute modification de ce fichier, relancer « bundle exec jekyll serve ».
+# ==========================================================================
+
+title: Ancre
+tagline: Création de sites web avec Jekyll
+description: >-
+  Ancre crée des sites vitrines, catalogues, notices et portfolios avec Jekyll :
+  des pages rapides, rien à mettre à jour, et tous les fichiers livrés.
+lang: fr
+timezone: Europe/Paris
+
+# --- Adresse du site -----------------------------------------------------------
+# À REMPLACER par l’adresse définitive, sans « / » à la fin (par exemple
+# "https://www.ancre-web.fr"). Tant que cette adresse contient « example », le
+# site demande aux moteurs de recherche de ne pas l’indexer : voir README.md,
+# rubrique « Avant la mise en ligne ».
+url: "https://ancre.example"
+baseurl: ""
+
+# --- Formulaire de contact -----------------------------------------------------
+# Le site étant statique, un service de formulaire reçoit les messages et les
+# envoie par e-mail : l’adresse de réception n’apparaît donc jamais sur le site.
+# À REMPLACER par l’adresse du formulaire créé chez le service choisi
+# (Formspree dans cet exemple). Voir README.md, rubrique « Formulaire de contact ».
+contact:
+  form_action: "https://formspree.io/f/REMPLACER_PAR_VOTRE_IDENTIFIANT"
+
+# --- Génération ----------------------------------------------------------------
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+
+collections:
+  solutions:
+    output: true
+
+defaults:
+  - scope: { path: "", type: "solutions" }
+    values: { layout: "solution" }
+  - scope: { path: "", type: "pages" }
+    values: { layout: "page" }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .sass-cache
+  - .jekyll-cache

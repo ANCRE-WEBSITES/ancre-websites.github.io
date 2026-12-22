@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- assign all = site.solutions | sort: "order" -%}
+{%- assign total = all.size -%}
+{%- assign cur = 0 -%}
+{%- for item in all %}{% if item.url == page.url %}{% assign cur = forloop.index0 %}{% endif %}{% endfor -%}
+
+{% include page-head.html breadcrumb=true %}
+
+<section class="section">
+  <div class="container solution">
+    <div class="prose" data-anchors>
+{{ content }}
+
+      <h2 id="pour-qui">Pour qui</h2>
+      <ul>
+        {%- for x in page.for %}
+        <li>{{ x }}</li>
+        {%- endfor %}
+      </ul>
+
+      <h2 id="pages">Pages et sections</h2>
+      <ul>
+        {%- for x in page.pages %}
+        <li>{{ x }}</li>
+        {%- endfor %}
+      </ul>
+
+      <h2 id="modifier">Ce que vous pouvez modifier vous-même</h2>
+      <ul>
+        {%- for x in page.editable %}
+        <li>{{ x }}</li>
+        {%- endfor %}
+      </ul>
+
+      <h2 id="a-savoir">À savoir</h2>
+      <p>{{ page.good_to_know }}</p>
+    </div>
+
+    <aside class="solution__aside" aria-label="Aperçu et contact">
+      <img class="solution__pic" src="{{ '/assets/img/solutions/' | append: page.svg | append: '.svg' | relative_url }}" alt="Schéma simplifié de la mise en page : {{ page.title }}" width="320" height="220">
+      <p class="solution__note">Schéma de principe : la mise en page définitive dépend de votre activité, de vos textes et de vos images.</p>
+      <p><a class="btn btn--primary btn--lg" href="{{ '/contact/?solution=' | append: page.slug | relative_url }}">Parler de ce projet</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--sea" aria-labelledby="autres-titre">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="autres-titre">Autres solutions</h2>
+    </div>
+    <ul class="tiles">
+      {%- for i in (1..4) %}
+      {%- assign idx = cur | plus: i | modulo: total %}
+      {%- assign other = all[idx] %}
+      {% include solution-card.html solution=other %}
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="{{ '/solutions/' | relative_url }}">Voir toutes les solutions</a></p>
+  </div>
+</section>
+
+{% include cta-band.html %}

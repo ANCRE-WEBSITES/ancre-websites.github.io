@@ -1,0 +1,96 @@
+---
+layout: page
+title: "Un site statique, qu’est-ce que c’est ?"
+permalink: /site-statique/
+description: "Ce qu’est un site statique Jekyll, ce qu’il change par rapport à un site avec CMS, dans quels cas choisir autre chose, et les réponses aux questions fréquentes."
+intro: "Des explications simples : ce que fait Jekyll, ce que cela change pour vous, et les cas où un autre outil vaut mieux."
+---
+<section class="section">
+  <div class="container container--narrow" data-anchors>
+    <h2 id="pages-construites">Des pages construites à l’avance</h2>
+    <div class="prose">
+      <p>Un site classique, comme ceux réalisés avec WordPress, fabrique chaque page au moment où un visiteur la demande : le serveur interroge une base de données, assemble la page, puis l’envoie.</p>
+      <p>Un site statique fait ce travail une seule fois, au moment de la publication. Le visiteur reçoit un fichier déjà prêt, comme on remet un document imprimé plutôt que de le rédiger devant lui.</p>
+      <p>Jekyll est le logiciel qui assemble ces pages à partir de textes simples et de modèles de mise en page. Il existe depuis 2008 et sert aussi de moteur à GitHub Pages.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container container--narrow" data-anchors>
+    <h2 id="ce-que-ca-change">Ce que cela change</h2>
+    <div class="table-wrap" data-label="Comparaison des deux types de site">
+      <table class="compare">
+        <caption>Comparaison simplifiée de deux principes de fabrication, pas un jugement sur des produits.</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Critère</span></th>
+            <th scope="col">Site avec CMS (WordPress, par exemple)</th>
+            <th scope="col">Site statique (Jekyll)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Construction des pages</th>
+            <td>À chaque visite, à partir d’une base de données</td>
+            <td>Une seule fois, à la publication</td>
+          </tr>
+          <tr>
+            <th scope="row">Mises à jour</th>
+            <td>Régulières : cœur du logiciel, extensions, thème</td>
+            <td>Aucune nécessaire pour que le site continue de fonctionner</td>
+          </tr>
+          <tr>
+            <th scope="row">Espace de gestion en ligne</th>
+            <td>Oui : une porte d’entrée à protéger</td>
+            <td>Non</td>
+          </tr>
+          <tr>
+            <th scope="row">Hébergement</th>
+            <td>Serveur avec base de données, en général payant</td>
+            <td>Simples fichiers : des offres gratuites existent</td>
+          </tr>
+          <tr>
+            <th scope="row">Modifier un texte</th>
+            <td>Interface de rédaction en ligne, accessible à tous</td>
+            <td>Fichier de texte à modifier, ou demande à Ancre</td>
+          </tr>
+          <tr>
+            <th scope="row">Comptes, paniers, contenus privés</th>
+            <td>Nombreuses extensions disponibles</td>
+            <td>Limités : services tiers, ou autre outil</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow" data-anchors>
+    <h2 id="autre-chose">Quand choisir autre chose</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>Une boutique en ligne complète</strong> (panier, stocks, comptes clients) : un outil de commerce dédié est préférable. Pour quelques produits, des boutons de paiement externes restent possibles.</li>
+        <li><strong>Un espace réservé aux membres</strong>, avec comptes et contenus privés.</li>
+        <li><strong>Un contenu qui change à la seconde</strong> : disponibilités, cours, tableaux de bord.</li>
+        <li><strong>Une grande équipe de rédaction</strong> qui doit publier sans toucher à des fichiers : un outil de rédaction en ligne est plus adapté.</li>
+      </ul>
+      <p>Si votre projet relève de l’un de ces cas, Ancre vous le dit dès le premier échange.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sea">
+  <div class="container container--narrow faq" data-anchors>
+    <h2 id="questions">Questions fréquentes</h2>
+    <div class="faq__list">
+      {%- for item in site.data.faq %}
+      <details>
+        <summary>{{ item.q }}</summary>
+        <div class="faq__answer"><p>{{ item.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

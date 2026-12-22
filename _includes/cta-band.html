@@ -1,0 +1,9 @@
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container cta-band__inner">
+    <div>
+      <h2 id="cta-title">{{ include.title | default: "Un projet de site&nbsp;?" }}</h2>
+      <p>{{ include.text | default: "Décrivez-le en quelques lignes&nbsp;: votre activité, ce que le site doit permettre, et si vous avez déjà un site." }}</p>
+    </div>
+    <a class="btn btn--dark btn--lg" href="{{ include.href | default: '/contact/' | relative_url }}">{{ include.label | default: "Décrire votre projet" }}</a>
+  </div>
+</section>
