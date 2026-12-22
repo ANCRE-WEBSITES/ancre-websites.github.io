@@ -1,7 +1,10 @@
 ---
 layout: default
 ---
-{%- assign all = site.solutions | sort: "order" -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
+{%- assign t = ui.solution -%}
+{%- assign all = site.solutions | where: "lang", lang | sort: "order" -%}
 {%- assign total = all.size -%}
 {%- assign cur = 0 -%}
 {%- for item in all %}{% if item.url == page.url %}{% assign cur = forloop.index0 %}{% endif %}{% endfor -%}
@@ -13,43 +16,43 @@ layout: default
     <div class="prose" data-anchors>
 {{ content }}
 
-      <h2 id="pour-qui">Pour qui</h2>
+      <h2 id="{{ t.for_id }}">{{ t.for }}</h2>
       <ul>
         {%- for x in page.for %}
         <li>{{ x }}</li>
         {%- endfor %}
       </ul>
 
-      <h2 id="pages">Pages et sections</h2>
+      <h2 id="{{ t.pages_id }}">{{ t.pages }}</h2>
       <ul>
         {%- for x in page.pages %}
         <li>{{ x }}</li>
         {%- endfor %}
       </ul>
 
-      <h2 id="modifier">Ce que vous pouvez modifier vous-même</h2>
+      <h2 id="{{ t.editable_id }}">{{ t.editable }}</h2>
       <ul>
         {%- for x in page.editable %}
         <li>{{ x }}</li>
         {%- endfor %}
       </ul>
 
-      <h2 id="a-savoir">À savoir</h2>
+      <h2 id="{{ t.know_id }}">{{ t.know }}</h2>
       <p>{{ page.good_to_know }}</p>
     </div>
 
-    <aside class="solution__aside" aria-label="Aperçu et contact">
-      <img class="solution__pic" src="{{ '/assets/img/solutions/' | append: page.svg | append: '.svg' | relative_url }}" alt="Schéma simplifié de la mise en page : {{ page.title }}" width="320" height="220">
-      <p class="solution__note">Schéma de principe : la mise en page définitive dépend de votre activité, de vos textes et de vos images.</p>
-      <p><a class="btn btn--primary btn--lg" href="{{ '/contact/?solution=' | append: page.slug | relative_url }}">Parler de ce projet</a></p>
+    <aside class="solution__aside" aria-label="{{ t.aside }}">
+      <img class="solution__pic" src="{{ '/assets/img/solutions/' | append: page.svg | append: '.svg' | relative_url }}" alt="{{ t.alt }} {{ page.title }}" width="320" height="220">
+      <p class="solution__note">{{ t.note }}</p>
+      <p><a class="btn btn--primary btn--lg" href="{{ ui.url.contact | append: '?solution=' | append: page.slug | relative_url }}">{{ t.cta }}</a></p>
     </aside>
   </div>
 </section>
 
-<section class="section section--sea" aria-labelledby="autres-titre">
+<section class="section section--sea" aria-labelledby="{{ t.others_id }}">
   <div class="container">
     <div class="section__head">
-      <h2 id="autres-titre">Autres solutions</h2>
+      <h2 id="{{ t.others_id }}">{{ t.others }}</h2>
     </div>
     <ul class="tiles">
       {%- for i in (1..4) %}
@@ -58,7 +61,7 @@ layout: default
       {% include solution-card.html solution=other %}
       {%- endfor %}
     </ul>
-    <p class="more"><a href="{{ '/solutions/' | relative_url }}">Voir toutes les solutions</a></p>
+    <p class="more"><a href="{{ ui.url.solutions | relative_url }}">{{ t.all }}</a></p>
   </div>
 </section>
 

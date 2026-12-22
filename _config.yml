@@ -4,10 +4,9 @@
 # ==========================================================================
 
 title: Ancre
-tagline: Création de sites web avec Jekyll
-description: >-
-  Ancre crée des sites vitrines, catalogues, notices et portfolios avec Jekyll :
-  des pages rapides, rien à mettre à jour, et tous les fichiers livrés.
+# Langue par défaut du site (celle de la page d’accueil à la racine, « / »). Le slogan, la
+# description et tous les textes d’interface existent en deux langues : _data/fr/ui.yml et
+# _data/en/ui.yml. Les langues proposées sont listées dans _data/languages.yml.
 lang: fr
 timezone: Europe/Paris
 
@@ -22,10 +21,13 @@ baseurl: ""
 # --- Formulaire de contact -----------------------------------------------------
 # Le site étant statique, un service de formulaire reçoit les messages et les
 # envoie par e-mail : l’adresse de réception n’apparaît donc jamais sur le site.
-# À REMPLACER par l’adresse du formulaire créé chez le service choisi
-# (Formspree dans cet exemple). Voir README.md, rubrique « Formulaire de contact ».
+# Ce site utilise Web3Forms (https://web3forms.com). La clé d’accès est publique par
+# conception : elle ne permet pas de lire vos messages, seulement d’en envoyer à l’adresse
+# enregistrée chez Web3Forms au moment de la création de la clé. Voir README.md,
+# rubrique « Formulaire de contact ».
 contact:
-  form_action: "https://formspree.io/f/REMPLACER_PAR_VOTRE_IDENTIFIANT"
+  form_action: "https://api.web3forms.com/submit"
+  access_key: "d8646991-5112-41a1-a6ca-8b1bdf957a55"
 
 # --- Génération ----------------------------------------------------------------
 markdown: kramdown
@@ -37,6 +39,8 @@ collections:
     output: true
 
 defaults:
+  - scope: { path: "" }
+    values: { lang: "fr" }          # langue d’une page qui n’indique pas « lang: » dans son en-tête
   - scope: { path: "", type: "solutions" }
     values: { layout: "solution" }
   - scope: { path: "", type: "pages" }

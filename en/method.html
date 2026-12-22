@@ -1,0 +1,54 @@
+---
+layout: page
+lang: en
+ref: method
+title: "Method"
+permalink: /en/method/
+description: "How a website project runs with Ancre: discussion, plan, design, build, launch. What you do and what you approve at each step."
+intro: "A website project follows five steps. Each one ends with something you can read through and approve before moving on to the next."
+---
+<section class="section" data-anchors>
+  <div class="container">
+    <ol class="steps">
+      {%- for m in site.data.en.methode %}
+      <li class="steps__item">
+        <span class="steps__mark{% if forloop.last %} steps__mark--anchor{% endif %}" aria-hidden="true">{% if forloop.last %}{% include anchor.html class="steps__icon" weight=16 %}{% else %}{{ forloop.index }}{% endif %}</span>
+        <h2 id="step-{{ forloop.index }}">{{ m.title }}</h2>
+        <dl class="step__rows">
+          <div>
+            <dt>You</dt>
+            <dd>{{ m.you }}</dd>
+          </div>
+          <div>
+            <dt>Ancre</dt>
+            <dd>{{ m.ancre }}</dd>
+          </div>
+          <div>
+            <dt>You approve</dt>
+            <dd>{{ m.validate }}</dd>
+          </div>
+        </dl>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container duo" data-anchors>
+    <div class="prose">
+      <h2 id="after-launch">After launch</h2>
+      <p>The site has nothing to update in order to keep working. To change a text, there are two options: you edit the file concerned yourself, with the procedure explained at handover, or you ask Ancre to make the change.</p>
+      <p>How long a project takes depends mostly on how quickly the discussions go and when the texts are handed over.</p>
+    </div>
+    <div class="prose">
+      <h2 id="needs">What Ancre needs from you</h2>
+      <ul>
+        <li>Your texts, or notes from which to write them</li>
+        <li>Your photos and logo, in good resolution</li>
+        <li>The company’s legal details: name, registration number (SIREN in France), address, host</li>
+        <li>Access to your domain name, if you already have one</li>
+      </ul>
+    </div>
+  </div>
+</section>

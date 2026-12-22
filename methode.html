@@ -1,5 +1,7 @@
 ---
 layout: page
+lang: fr
+ref: method
 title: "Méthode"
 permalink: /methode/
 description: "Comment se déroule un projet de site avec Ancre : échange, plan, maquette, réalisation, mise en ligne. Ce que vous faites et ce que vous validez à chaque étape."
@@ -8,7 +10,7 @@ intro: "Un projet de site suit cinq étapes. Chacune se termine par quelque chos
 <section class="section" data-anchors>
   <div class="container">
     <ol class="steps">
-      {%- for m in site.data.methode %}
+      {%- for m in site.data.fr.methode %}
       <li class="steps__item">
         <span class="steps__mark{% if forloop.last %} steps__mark--anchor{% endif %}" aria-hidden="true">{% if forloop.last %}{% include anchor.html class="steps__icon" weight=16 %}{% else %}{{ forloop.index }}{% endif %}</span>
         <h2 id="etape-{{ forloop.index }}">{{ m.title }}</h2>

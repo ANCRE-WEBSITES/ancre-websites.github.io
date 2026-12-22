@@ -1,22 +1,31 @@
 # ==========================================================================
 #  Informations sur l’entreprise
-#  Utilisées dans le pied de page et les mentions légales : modifier ici met à
-#  jour tout le site. Les valeurs « À COMPLÉTER » doivent être remplacées avant
-#  la mise en ligne (voir README.md).
+#  Utilisées dans le pied de page et dans les mentions légales (en français et
+#  en anglais) : modifier ici met à jour tout le site. Un champ laissé vide
+#  s’affiche « À COMPLÉTER » (« TO BE COMPLETED » en anglais) dans les mentions
+#  légales : tous doivent être renseignés avant la mise en ligne (voir README.md).
+#  Les champs écrits en deux langues (fr / en) servent chacun à la page de la
+#  langue correspondante.
 # ==========================================================================
 name: Ancre
 
-legal_updated: "21 décembre 2026"     # à mettre à jour à chaque nouvelle version du site
+legal_updated: "2026-12-22"           # date de la dernière mise à jour, au format AAAA-MM-JJ (affichée dans chaque langue)
 legal:
-  owner: "À COMPLÉTER : nom et prénom de l’éditeur (ou dénomination)"
-  status: "À COMPLÉTER : statut juridique (par exemple entrepreneur individuel)"
-  siren: "À COMPLÉTER"
-  address: "À COMPLÉTER : adresse postale de l’éditeur"
-  phone: ""                           # facultatif ici ; la loi demande des moyens de contact directs (voir README.md)
-  email: ""                           # idem : s’affiche dans les mentions légales s’il est renseigné
-  publication_director: "À COMPLÉTER"
+  owner: ""                           # nom et prénom de l’éditeur (ou dénomination)
+  status:                             # statut juridique
+    fr: ""                            # par exemple : entrepreneur individuel
+    en: ""                            # for example: sole trader
+  siren: ""                           # numéro SIREN
+  address: ""                         # adresse postale de l’éditeur
+  phone: ""                           # facultatif ici ; la loi demande des moyens de contact directs (voir README.md)
+  email: ""                           # idem : s’affiche dans les mentions légales s’il est renseigné
+  publication_director: ""            # nom du directeur de la publication
   host_name: "GitHub, Inc."           # À ADAPTER selon l’hébergeur réellement utilisé
-  host_address: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+  host_address:
+    fr: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+    en: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States"
   host_url: "https://pages.github.com"
-  host_phone: "À COMPLÉTER : numéro de téléphone de l’hébergeur"   # la loi demande aussi le téléphone de l’hébergeur
-  form_processor: "Formspree, Inc. (États-Unis)"   # À ADAPTER selon le service de formulaire choisi
+  host_phone: ""                      # la loi demande aussi le téléphone de l’hébergeur
+  form_processor:                     # À ADAPTER selon le service de formulaire choisi
+    fr: "Web3Forms (service exploité par Web3Creative, Inde)"
+    en: "Web3Forms (a service operated by Web3Creative, India)"

@@ -1,0 +1,13 @@
+# The six strengths shown on the home page.
+- title: Fast
+  text: "Every page is a file that is already built. The server has nothing to compute when a visitor arrives."
+- title: Secure
+  text: "There is no database and no admin page to attack: what is exposed comes down to files."
+- title: No forced subscription
+  text: "The site can be hosted on free plans, such as GitHub Pages. Only the domain name renews each year."
+- title: Yours
+  text: "Texts, images and layout are handed over in an ordinary folder. Any provider can take it over."
+- title: Readable everywhere
+  text: "Phone, tablet or computer: the layout adapts. Contrast, keyboard navigation and text size are checked."
+- title: Ready for search engines
+  text: "Titles, descriptions, a sitemap and readable addresses are in place from the day the site goes live."

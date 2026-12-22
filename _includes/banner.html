@@ -1,3 +1,5 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
 {%- if jekyll.environment != "production" and unconfigured %}
-<p class="devbanner"><strong>Aperçu local :</strong> l’adresse du site et le formulaire de contact restent à configurer dans <code>_config.yml</code> (voir README.md). Tant que c’est le cas, le site demande aux moteurs de recherche de ne pas l’indexer.</p>
+<p class="devbanner">{{ ui.banner }}</p>
 {%- endif %}

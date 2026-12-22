@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-documentation
 title: "Documentation et notices"
 order: 3
 svg: documentation

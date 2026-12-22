@@ -1,11 +1,13 @@
 ---
 layout: page
+lang: fr
+ref: solutions
 title: "Solutions"
 permalink: /solutions/
 description: "Les types de sites Jekyll proposés par Ancre : vitrine, catalogue, documentation, portfolio, blog, association… Choisissez le plus proche de votre besoin."
 intro: "Les types de sites proposés, tous construits avec Jekyll. Choisissez le plus proche de votre besoin : chaque page détaille ce que le site contient et ce que vous pouvez modifier vous-même."
 ---
-{%- assign solutions = site.solutions | sort: "order" -%}
+{%- assign solutions = site.solutions | where: "lang", "fr" | sort: "order" -%}
 
 <section class="section" aria-labelledby="toutes-titre">
   <div class="container">
@@ -25,7 +27,7 @@ intro: "Les types de sites proposés, tous construits avec Jekyll. Choisissez le
       <p>Une fonction qui n’est pas dans cette liste ? Demandez : beaucoup de choses sont possibles dans un site statique, et ce qui ne l’est pas sera dit clairement.</p>
     </div>
     <ul class="checklist">
-      {%- for o in site.data.options %}
+      {%- for o in site.data.fr.options %}
       <li>{{ o }}</li>
       {%- endfor %}
     </ul>

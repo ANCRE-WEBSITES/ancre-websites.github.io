@@ -1,0 +1,26 @@
+# The five steps of a project: used on the home page (summary) and on the Method page (detail).
+- title: Discussion
+  short: "You describe your activity, your visitors and what they should be able to do on the site."
+  you: "Describe your activity, your typical visitors and the subject of each page. Show sites you like, and others you dislike."
+  ancre: "Asks the missing questions, suggests the most suitable solution and says if another tool would be preferable."
+  validate: "The scope: types of pages and planned features, set out in a written quote."
+- title: Plan
+  short: "The pages and texts to prepare are listed, then approved before any layout work."
+  you: "Gather the texts, photos, logo and documents that already exist."
+  ancre: "Draws up the site structure: which pages, in what order, with which links. Lists the content to be supplied."
+  validate: "The site plan and the list of content."
+- title: Design
+  short: "The key pages are designed, to review on a phone and on a computer."
+  you: "Review the key pages on your phone and on your computer."
+  ancre: "Designs the home page and one page of each type: layout, colours, typography."
+  validate: "The layout, before anything is produced at scale."
+- title: Build
+  short: "The site is built with Jekyll, then tested: display, links, accessibility and speed."
+  you: "Read the texts in their layout and flag any corrections."
+  ancre: "Builds the site with Jekyll and places your content in it. Tests the display on several screens, the links, accessibility and speed."
+  validate: "The complete site, at a test address."
+- title: Launch
+  short: "Publication, domain name, contact form, then every file handed over."
+  you: "Choose the domain name, registered in your name."
+  ancre: "Publishes the site, connects the contact form, checks everything online, then hands over all the files."
+  validate: "The launch. The site files belong to you."

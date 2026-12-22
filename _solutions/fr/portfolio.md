@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-portfolio
 title: "Portfolio et galerie"
 order: 4
 svg: portfolio

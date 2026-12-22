@@ -1,9 +1,11 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="container cta-band__inner">
     <div>
-      <h2 id="cta-title">{{ include.title | default: "Un projet de site&nbsp;?" }}</h2>
-      <p>{{ include.text | default: "Décrivez-le en quelques lignes&nbsp;: votre activité, ce que le site doit permettre, et si vous avez déjà un site." }}</p>
+      <h2 id="cta-title">{{ include.title | default: ui.cta.title }}</h2>
+      <p>{{ include.text | default: ui.cta.text }}</p>
     </div>
-    <a class="btn btn--dark btn--lg" href="{{ include.href | default: '/contact/' | relative_url }}">{{ include.label | default: "Décrire votre projet" }}</a>
+    <a class="btn btn--dark btn--lg" href="{{ include.href | default: ui.url.contact | relative_url }}">{{ include.label | default: ui.cta.label }}</a>
   </div>
 </section>

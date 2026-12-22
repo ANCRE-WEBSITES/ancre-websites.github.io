@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-one-page
 title: "Page unique"
 order: 5
 svg: page-unique

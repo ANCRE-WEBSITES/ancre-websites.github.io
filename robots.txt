@@ -1,8 +1,9 @@
 ---
 layout: null
 ---
-{%- if site.url contains "example" or site.contact.form_action contains "REMPLACER" -%}
-# Site en préparation : adresse ou formulaire non configuré (voir README.md).
+{%- assign access_key = site.contact.access_key | default: "REMPLACER" -%}
+{%- if site.url contains "example" or access_key contains "REMPLACER" -%}
+# Site en préparation : adresse du site ou clé du formulaire non configurée (voir README.md).
 User-agent: *
 Disallow: /
 {%- else -%}

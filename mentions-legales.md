@@ -1,5 +1,7 @@
 ---
 layout: page
+lang: fr
+ref: legal
 title: "Mentions légales"
 permalink: /mentions-legales/
 description: "Mentions légales du site Ancre : éditeur, hébergeur, propriété intellectuelle, protection des données personnelles, cookies."
@@ -8,31 +10,35 @@ no_cta: true
 ---
 {%- assign s = site.data.site -%}
 {%- assign l = s.legal -%}
+{%- assign t = site.data.fr.ui -%}
+{%- assign d = s.legal_updated | date: "%-d" -%}
+{%- assign m = s.legal_updated | date: "%-m" | minus: 1 -%}
+{%- assign y = s.legal_updated | date: "%Y" -%}
 
-*Dernière mise à jour : {{ s.legal_updated }}*
+*Dernière mise à jour : {% if d == "1" %}1er{% else %}{{ d }}{% endif %} {{ t.months[m] }} {{ y }}*
 
 ## 1. Éditeur du site {#editeur}
 
 <table class="legal-table">
   <tbody>
-  <tr><th scope="row">Éditeur</th><td>{{ l.owner }}</td></tr>
-  <tr><th scope="row">Statut</th><td>{{ l.status }}</td></tr>
-  <tr><th scope="row">SIREN</th><td>{{ l.siren }}</td></tr>
-  <tr><th scope="row">Adresse</th><td>{{ l.address }}</td></tr>
-  {%- if l.phone != "" %}
+  <tr><th scope="row">Éditeur</th><td>{{ l.owner | default: t.legal.owner }}</td></tr>
+  <tr><th scope="row">Statut</th><td>{{ l.status.fr | default: t.legal.status }}</td></tr>
+  <tr><th scope="row">SIREN</th><td>{{ l.siren | default: t.legal.siren }}</td></tr>
+  <tr><th scope="row">Adresse</th><td>{{ l.address | default: t.legal.address }}</td></tr>
+  {%- if l.phone and l.phone != "" %}
   <tr><th scope="row">Téléphone</th><td>{{ l.phone }}</td></tr>
   {%- endif %}
-  {%- if l.email != "" %}
+  {%- if l.email and l.email != "" %}
   <tr><th scope="row">E-mail</th><td>{{ l.email }}</td></tr>
   {%- endif %}
-  <tr><th scope="row">Directeur de la publication</th><td>{{ l.publication_director }}</td></tr>
+  <tr><th scope="row">Directeur de la publication</th><td>{{ l.publication_director | default: t.legal.director }}</td></tr>
   <tr><th scope="row">Contact</th><td><a href="{{ '/contact/' | relative_url }}">Formulaire de contact du site</a></td></tr>
   </tbody>
 </table>
 
 ## 2. Hébergement {#hebergement}
 
-Le site est hébergé par {{ l.host_name }}, {{ l.host_address }}, téléphone : {{ l.host_phone }} – <a href="{{ l.host_url }}" rel="noopener">{{ l.host_url }}</a>.
+Le site est hébergé par {{ l.host_name }}, {{ l.host_address.fr }}, téléphone : {{ l.host_phone | default: t.legal.host_phone }} – <a href="{{ l.host_url }}" rel="noopener">{{ l.host_url }}</a>.
 
 ## 3. Propriété intellectuelle {#propriete}
 
@@ -48,8 +54,8 @@ Les informations publiées sur ce site sont données à titre indicatif et peuve
 
 Les données saisies dans le formulaire de contact (nom, adresse e-⁠mail, entreprise ou organisation, type de site, message) sont utilisées uniquement pour répondre à votre demande et, si un projet en découle, en assurer le suivi. Le responsable du traitement est l’éditeur du site.
 
-- **Destinataires** : l’éditeur et son prestataire de gestion de formulaires, {{ l.form_processor }}, qui agit en qualité de sous-traitant et peut être situé hors de l’Union européenne.
-- **Durée de conservation** : le temps nécessaire au traitement de votre demande, puis trois ans au plus après le dernier échange.
+- **Destinataires** : l’éditeur et son prestataire de gestion de formulaires, {{ l.form_processor.fr }}, qui agit en qualité de sous-traitant et peut traiter ces données hors de l’Union européenne.
+- **Durée de conservation** : le temps nécessaire au traitement de votre demande, puis trois ans au plus après le dernier échange. Le prestataire de formulaires peut en conserver une copie, dont la durée est limitée dans les réglages du service.
 - **Vos droits** : accès, rectification, effacement, limitation, opposition et portabilité. Pour les exercer, écrivez à l’éditeur par le [formulaire de contact]({{ '/contact/' | relative_url }}).
 - **Réclamation** : vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>).
 

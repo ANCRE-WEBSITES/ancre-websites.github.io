@@ -1,15 +1,18 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Ancre, retour à l’accueil">{% include logo.html %}</a>
-    <nav class="nav" aria-label="Navigation principale">
+    <a class="logo" href="{{ ui.url.home | relative_url }}" aria-label="{{ ui.home_aria }}">{% include logo.html %}</a>
+    <nav class="nav" aria-label="{{ ui.nav_aria }}">
       <ul>
-        {%- for item in site.data.nav %}
+        {%- for item in site.data[lang].nav %}
         {%- assign cur = "" %}
         {%- if page.url == item.url %}{% assign cur = ' aria-current="page"' %}{% elsif page.url contains item.url %}{% assign cur = ' aria-current="true"' %}{% endif %}
         <li><a href="{{ item.url | relative_url }}"{{ cur }}>{{ item.label }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
-    <a class="btn btn--ghost btn--sm" href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+    {% include lang-switch.html %}
+    <a class="btn btn--ghost btn--sm" href="{{ ui.url.contact | relative_url }}"{% if page.url == ui.url.contact %} aria-current="page"{% endif %}>{{ ui.contact }}</a>
   </div>
 </header>

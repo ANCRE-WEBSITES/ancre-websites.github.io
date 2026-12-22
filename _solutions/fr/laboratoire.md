@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-research
 title: "Projet ou laboratoire"
 order: 8
 svg: laboratoire

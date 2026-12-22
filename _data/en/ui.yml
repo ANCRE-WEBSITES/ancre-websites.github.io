@@ -1,0 +1,109 @@
+# ==========================================================================
+#  Interface texts in English: header, footer, form and JavaScript messages.
+#  Page texts live in the pages themselves.
+#  The French twin of this file is _data/fr/ui.yml: same keys.
+# ==========================================================================
+code: en
+locale: en_GB
+tagline: "Website creation with Jekyll"
+description: >-
+  Ancre builds business websites, catalogues, manuals and portfolios with Jekyll:
+  fast pages, nothing to keep updating, and every file handed over.
+og_image: /assets/img/og-image-en.png
+
+skip: "Skip to content"
+home_aria: "Ancre, back to the home page"
+nav_aria: "Main navigation"
+lang_aria: "Language"
+breadcrumb_aria: "Breadcrumb"
+contact: "Contact"
+solutions: "Solutions"
+banner: "<strong>Local preview:</strong> the site address and the contact form still need to be set in <code>_config.yml</code> (see README.md). Until then, the site asks search engines not to index it."
+
+# Addresses of the main pages in this language
+url:
+  home: /en/
+  solutions: /en/solutions/
+  method: /en/method/
+  static: /en/static-site/
+  contact: /en/contact/
+  legal: /en/legal-notice/
+  thanks: /en/thank-you/
+
+months: [January, February, March, April, May, June, July, August, September, October, November, December]
+
+cta:
+  title: "A website project?"
+  text: "Describe it in a few lines: your activity, what the site should let visitors do, and whether you already have a site."
+  label: "Describe your project"
+
+footer:
+  brand: "Website creation with Jekyll: business sites, catalogues, manuals and portfolios."
+  cta: "Describe your project"
+  solutions: "Solutions"
+  site: "The site"
+  method: "Method"
+  static: "Static site"
+  contact: "Contact"
+  legal: "Legal notice"
+  built: "Built with Jekyll."
+  proof: "No cookies, no trackers, no external resources."
+  weight: "Weight loaded to display this page:"
+
+solution:
+  for: "Who it is for"
+  for_id: "who-for"
+  pages: "Pages and sections"
+  pages_id: "pages"
+  editable: "What you can edit yourself"
+  editable_id: "editable"
+  know: "Good to know"
+  know_id: "good-to-know"
+  aside: "Preview and contact"
+  alt: "Simplified layout diagram:"
+  note: "Outline diagram: the final layout depends on your activity, your texts and your images."
+  cta: "Discuss this project"
+  others: "Other solutions"
+  others_id: "others-title"
+  all: "See all solutions"
+
+form:
+  notice: "<strong>Local preview:</strong> the form will not send anything until the access key of the form service is set in <code>_config.yml</code> (<code>contact</code> section). See the README file."
+  legend: "All fields are required, except those marked “optional”."
+  name: "Name"
+  email: "Email"
+  org: "Company or organisation"
+  optional: "(optional)"
+  type: "Type of site"
+  type_unknown: "I don’t know yet"
+  message: "Your project"
+  hint: "Your activity, what the site should let visitors do, and whether you already have a site."
+  legal: "The information you enter is used only to reply to your request and, if a project follows, to manage it. To find out more about how it is processed and about your rights, read the"
+  legal_link: "legal notice"
+  legal_anchor: "personal-data"
+  submit: "Send the request"
+  subject: "New enquiry via the Ancre website"
+  from_name: "Ancre website"
+  honeypot: "Do not tick this box"
+
+# Legal notice: text shown when a field of _data/site.yml is empty
+legal:
+  owner: "TO BE COMPLETED: publisher’s full name (or company name)"
+  status: "TO BE COMPLETED: legal status (for example sole trader)"
+  siren: "TO BE COMPLETED"
+  address: "TO BE COMPLETED: publisher’s postal address"
+  director: "TO BE COMPLETED"
+  host_phone: "TO BE COMPLETED: host’s telephone number"
+
+# JavaScript messages (main.js reads them from the data-i18n attribute of <body>)
+js:
+  anchor: "Link to section “%s”"
+  table: "Table"
+  kb: "kB"
+  mb: "MB"
+  decimal: "."
+  sending: "Sending…"
+  success: "Thank you, your message has been sent."
+  error: "The message could not be sent. Your details are still in the form: please try again in a moment."
+  error_network: "The message could not be sent: the connection seems to be interrupted. Your details are still in the form: please try again once you are back online."
+  error_rate: "Too many submissions in a short time. Please wait a few minutes, then try again."

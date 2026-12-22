@@ -1,0 +1,35 @@
+---
+layout: page
+lang: en
+ref: solutions
+title: "Solutions"
+permalink: /en/solutions/
+description: "The types of Jekyll site Ancre builds: business website, catalogue, documentation, portfolio, blog, club… Choose the one closest to your needs."
+intro: "The types of site on offer, all built with Jekyll. Choose the one closest to your needs: each page details what the site contains and what you can edit yourself."
+---
+{%- assign solutions = site.solutions | where: "lang", "en" | sort: "order" -%}
+
+<section class="section" aria-labelledby="all-title">
+  <div class="container">
+    <h2 id="all-title" class="visually-hidden">All solutions</h2>
+    <ul class="tiles">
+      {%- for s in solutions %}
+      {% include solution-card.html solution=s %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sea" aria-labelledby="options-title">
+  <div class="container split">
+    <div class="split__head">
+      <h2 id="options-title">Options to add to any solution</h2>
+      <p>A feature that is not on this list? Just ask: a lot is possible in a static site, and what is not will be said plainly.</p>
+    </div>
+    <ul class="checklist">
+      {%- for o in site.data.en.options %}
+      <li>{{ o }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

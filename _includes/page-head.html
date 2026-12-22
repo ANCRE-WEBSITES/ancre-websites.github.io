@@ -1,10 +1,12 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
 {%- assign lead = page.intro | default: page.tagline -%}
 <section class="page-head" aria-labelledby="page-title">
   <div class="container">
     {%- if include.breadcrumb %}
-    <nav aria-label="Fil d’Ariane">
+    <nav aria-label="{{ ui.breadcrumb_aria }}">
       <ol class="breadcrumb">
-        <li><a href="{{ '/solutions/' | relative_url }}">Solutions</a></li>
+        <li><a href="{{ ui.url.solutions | relative_url }}">{{ ui.solutions }}</a></li>
         <li aria-current="page">{{ page.title }}</li>
       </ol>
     </nav>

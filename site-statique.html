@@ -1,5 +1,7 @@
 ---
 layout: page
+lang: fr
+ref: static-site
 title: "Un site statique, qu’est-ce que c’est ?"
 permalink: /site-statique/
 description: "Ce qu’est un site statique Jekyll, ce qu’il change par rapport à un site avec CMS, dans quels cas choisir autre chose, et les réponses aux questions fréquentes."
@@ -85,7 +87,7 @@ intro: "Des explications simples : ce que fait Jekyll, ce que cela change pour 
   <div class="container container--narrow faq" data-anchors>
     <h2 id="questions">Questions fréquentes</h2>
     <div class="faq__list">
-      {%- for item in site.data.faq %}
+      {%- for item in site.data.fr.faq %}
       <details>
         <summary>{{ item.q }}</summary>
         <div class="faq__answer"><p>{{ item.a }}</p></div>

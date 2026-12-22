@@ -1,0 +1,109 @@
+# ==========================================================================
+#  Textes d’interface en français : en-tête, pied de page, formulaire et
+#  messages du JavaScript. Les textes des pages sont dans les pages elles-mêmes.
+#  Le fichier jumeau pour l’anglais est _data/en/ui.yml : mêmes clés.
+# ==========================================================================
+code: fr
+locale: fr_FR
+tagline: "Création de sites web avec Jekyll"
+description: >-
+  Ancre crée des sites vitrines, catalogues, notices et portfolios avec Jekyll :
+  des pages rapides, rien à mettre à jour, et tous les fichiers livrés.
+og_image: /assets/img/og-image.png
+
+skip: "Aller au contenu"
+home_aria: "Ancre, retour à l’accueil"
+nav_aria: "Navigation principale"
+lang_aria: "Langue"
+breadcrumb_aria: "Fil d’Ariane"
+contact: "Contact"
+solutions: "Solutions"
+banner: "<strong>Aperçu local :</strong> l’adresse du site et le formulaire de contact restent à configurer dans <code>_config.yml</code> (voir README.md). Tant que c’est le cas, le site demande aux moteurs de recherche de ne pas l’indexer."
+
+# Adresses des pages principales de cette langue
+url:
+  home: /
+  solutions: /solutions/
+  method: /methode/
+  static: /site-statique/
+  contact: /contact/
+  legal: /mentions-legales/
+  thanks: /remerciement/
+
+months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+
+cta:
+  title: "Un projet de site&nbsp;?"
+  text: "Décrivez-le en quelques lignes&nbsp;: votre activité, ce que le site doit permettre, et si vous avez déjà un site."
+  label: "Décrire votre projet"
+
+footer:
+  brand: "Création de sites web avec Jekyll : vitrines, catalogues, notices et portfolios."
+  cta: "Décrire votre projet"
+  solutions: "Solutions"
+  site: "Le site"
+  method: "Méthode"
+  static: "Site statique"
+  contact: "Contact"
+  legal: "Mentions légales"
+  built: "Site construit avec Jekyll."
+  proof: "Aucun cookie, aucun traceur, aucune ressource externe."
+  weight: "Poids chargé pour afficher cette page :"
+
+solution:
+  for: "Pour qui"
+  for_id: "pour-qui"
+  pages: "Pages et sections"
+  pages_id: "pages"
+  editable: "Ce que vous pouvez modifier vous-même"
+  editable_id: "modifier"
+  know: "À savoir"
+  know_id: "a-savoir"
+  aside: "Aperçu et contact"
+  alt: "Schéma simplifié de la mise en page :"
+  note: "Schéma de principe : la mise en page définitive dépend de votre activité, de vos textes et de vos images."
+  cta: "Parler de ce projet"
+  others: "Autres solutions"
+  others_id: "autres-titre"
+  all: "Voir toutes les solutions"
+
+form:
+  notice: "<strong>Aperçu local :</strong> le formulaire n’enverra rien tant que la clé d’accès du service de formulaire n’est pas renseignée dans <code>_config.yml</code> (rubrique <code>contact</code>). Voir le fichier README."
+  legend: "Tous les champs sont obligatoires, sauf ceux marqués « facultatif »."
+  name: "Nom"
+  email: "E-mail"
+  org: "Entreprise ou organisation"
+  optional: "(facultatif)"
+  type: "Type de site"
+  type_unknown: "Je ne sais pas encore"
+  message: "Votre projet"
+  hint: "Votre activité, ce que le site doit permettre, et si vous avez déjà un site."
+  legal: "Les informations saisies servent uniquement à répondre à votre demande et, si un projet en découle, à le suivre. Pour en savoir plus sur leur traitement et sur vos droits, consultez les"
+  legal_link: "mentions légales"
+  legal_anchor: "donnees-personnelles"
+  submit: "Envoyer la demande"
+  subject: "Nouvelle demande via le site Ancre"
+  from_name: "Site Ancre"
+  honeypot: "Ne pas cocher cette case"
+
+# Mentions légales : texte affiché quand un champ de _data/site.yml est vide
+legal:
+  owner: "À COMPLÉTER : nom et prénom de l’éditeur (ou dénomination)"
+  status: "À COMPLÉTER : statut juridique (par exemple entrepreneur individuel)"
+  siren: "À COMPLÉTER"
+  address: "À COMPLÉTER : adresse postale de l’éditeur"
+  director: "À COMPLÉTER"
+  host_phone: "À COMPLÉTER : numéro de téléphone de l’hébergeur"
+
+# Messages du JavaScript (main.js les lit dans l’attribut data-i18n de <body>)
+js:
+  anchor: "Lien vers la section « %s »"
+  table: "Tableau"
+  kb: "Ko"
+  mb: "Mo"
+  decimal: ","
+  sending: "Envoi en cours…"
+  success: "Merci, votre message est envoyé."
+  error: "Le message n’a pas pu être envoyé. Vos informations sont toujours dans le formulaire : réessayez dans un instant."
+  error_network: "Le message n’a pas pu être envoyé : la connexion semble interrompue. Vos informations sont toujours dans le formulaire : réessayez dès que la connexion est rétablie."
+  error_rate: "Trop d’envois en peu de temps. Patientez quelques minutes, puis réessayez."

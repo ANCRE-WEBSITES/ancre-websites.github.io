@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-business
 title: "Site vitrine"
 order: 1
 svg: vitrine

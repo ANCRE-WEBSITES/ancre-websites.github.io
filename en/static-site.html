@@ -1,0 +1,98 @@
+---
+layout: page
+lang: en
+ref: static-site
+title: "What is a static site?"
+permalink: /en/static-site/
+description: "What a Jekyll static site is, how it differs from a CMS site, when to choose something else, and answers to frequently asked questions."
+intro: "Plain explanations: what Jekyll does, what that changes for you, and the cases where another tool is better."
+---
+<section class="section">
+  <div class="container container--narrow" data-anchors>
+    <h2 id="pages-built-in-advance">Pages built in advance</h2>
+    <div class="prose">
+      <p>A conventional site, like those built with WordPress, makes each page at the moment a visitor asks for it: the server queries a database, assembles the page, then sends it.</p>
+      <p>A static site does this work once, at publication. The visitor receives a file that is already ready, like being handed a printed document rather than having it written out in front of you.</p>
+      <p>Jekyll is the software that assembles these pages from plain texts and layout templates. It has existed since 2008 and also powers GitHub Pages.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container container--narrow" data-anchors>
+    <h2 id="what-changes">What changes</h2>
+    <div class="table-wrap" data-label="Comparison of the two types of site">
+      <table class="compare">
+        <caption>A simplified comparison of two ways of building a site, not a judgement on products.</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Criterion</span></th>
+            <th scope="col">CMS site (WordPress, for example)</th>
+            <th scope="col">Static site (Jekyll)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">How pages are built</th>
+            <td>At every visit, from a database</td>
+            <td>Once, at publication</td>
+          </tr>
+          <tr>
+            <th scope="row">Updates</th>
+            <td>Regular: core software, plugins, theme</td>
+            <td>None needed for the site to keep working</td>
+          </tr>
+          <tr>
+            <th scope="row">Online admin area</th>
+            <td>Yes: a door that needs protecting</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <th scope="row">Hosting</th>
+            <td>Server with a database, usually paid</td>
+            <td>Plain files: free plans exist</td>
+          </tr>
+          <tr>
+            <th scope="row">Editing a text</th>
+            <td>Online editor, open to everyone</td>
+            <td>Edit a text file, or ask Ancre</td>
+          </tr>
+          <tr>
+            <th scope="row">Accounts, baskets, private content</th>
+            <td>Many plugins available</td>
+            <td>Limited: third-party services, or another tool</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow" data-anchors>
+    <h2 id="something-else">When to choose something else</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>A full online shop</strong> (basket, stock, customer accounts): a dedicated e-commerce tool is preferable. For a few products, external payment buttons remain possible.</li>
+        <li><strong>A members-only area</strong>, with accounts and private content.</li>
+        <li><strong>Content that changes by the second</strong>: availability, prices, dashboards.</li>
+        <li><strong>A large editorial team</strong> that must publish without touching files: an online editing tool is better suited.</li>
+      </ul>
+      <p>If your project falls into one of these cases, Ancre will tell you from the first discussion.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sea">
+  <div class="container container--narrow faq" data-anchors>
+    <h2 id="questions">Frequently asked questions</h2>
+    <div class="faq__list">
+      {%- for item in site.data.en.faq %}
+      <details>
+        <summary>{{ item.q }}</summary>
+        <div class="faq__answer"><p>{{ item.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

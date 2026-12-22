@@ -1,0 +1,62 @@
+{%- comment -%}
+  Formulaire de contact, commun aux deux langues. Les messages sont reçus par Web3Forms (https://web3forms.com) :
+  la clé d’accès est dans _config.yml (rubrique « contact »), l’adresse de réception reste enregistrée chez Web3Forms
+  et n’apparaît jamais sur le site. Avec JavaScript, main.js envoie le formulaire sans quitter la page ;
+  sans JavaScript, le navigateur envoie le formulaire lui-même, puis Web3Forms renvoie vers la page de remerciement (champ « redirect »).
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
+{%- assign f = ui.form -%}
+{%- assign solutions = site.solutions | where: "lang", lang | sort: "order" -%}
+{%- assign access_key = site.contact.access_key | default: "REMPLACER" -%}
+{%- if jekyll.environment != "production" and access_key contains "REMPLACER" %}
+<p class="notice">{{ f.notice }}</p>
+{%- endif %}
+<p class="form__legend">{{ f.legend }}</p>
+
+<form class="form" id="contact-form" action="{{ site.contact.form_action }}" method="POST" accept-charset="utf-8" data-thanks="{{ ui.url.thanks | relative_url }}">
+  <input type="hidden" name="access_key" value="{{ access_key }}">
+  <input type="hidden" name="subject" value="{{ f.subject }}">
+  <input type="hidden" name="from_name" value="{{ f.from_name }}">
+  <input type="hidden" name="language" value="{{ lang }}">
+  <input type="hidden" name="redirect" value="{{ ui.url.thanks | absolute_url }}">
+  <p class="hp" aria-hidden="true"><label>{{ f.honeypot }}<input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+
+  <div class="form__row">
+    <div class="field">
+      <label for="name">{{ f.name }}</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">{{ f.email }}</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </div>
+  </div>
+
+  <div class="form__row">
+    <div class="field">
+      <label for="organisation">{{ f.org }} <span class="optional">{{ f.optional }}</span></label>
+      <input id="organisation" name="organisation" type="text" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="solution">{{ f.type }} <span class="optional">{{ f.optional }}</span></label>
+      <select id="solution" name="solution">
+        <option value="">{{ f.type_unknown }}</option>
+        {%- for s in solutions %}
+        <option value="{{ s.slug }}">{{ s.title }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="message">{{ f.message }}</label>
+    <textarea id="message" name="message" rows="7" required aria-describedby="message-hint"></textarea>
+    <p class="field__hint" id="message-hint">{{ f.hint }}</p>
+  </div>
+
+  <p class="form__legal">{{ f.legal }} <a href="{{ ui.url.legal | append: '#' | append: f.legal_anchor | relative_url }}">{{ f.legal_link }}</a>.</p>
+
+  <div><button class="btn btn--primary btn--lg" type="submit">{{ f.submit }}</button></div>
+  <p class="form__status" id="form-status" role="status"></p>
+</form>

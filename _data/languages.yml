@@ -1,0 +1,11 @@
+# Langues du site. « home » : page d’accueil de la langue, vers laquelle renvoie
+# le sélecteur de langue quand une page n’a pas de traduction.
+# Pour ajouter une langue : voir README.md, rubrique « Version anglaise et autres langues ».
+- code: fr
+  label: FR
+  name: Français
+  home: /
+- code: en
+  label: EN
+  name: English
+  home: /en/

@@ -1,11 +1,13 @@
 ---
 layout: default
+lang: fr
+ref: home
 title: "Création de sites web avec Jekyll"
 description: "Ancre crée des sites vitrines, catalogues, notices et portfolios avec Jekyll : pages rapides, rien à mettre à jour, tous les fichiers livrés. Décrivez votre projet."
 permalink: /
 home: true
 ---
-{%- assign solutions = site.solutions | sort: "order" -%}
+{%- assign solutions = site.solutions | where: "lang", "fr" | sort: "order" -%}
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
@@ -32,7 +34,7 @@ home: true
       <p><a href="{{ '/site-statique/' | relative_url }}">Comprendre ce qu’est un site statique</a></p>
     </div>
     <ul class="facts">
-      {%- for a in site.data.avantages %}
+      {%- for a in site.data.fr.avantages %}
       <li>
         <h3>{{ a.title }}</h3>
         <p>{{ a.text }}</p>
@@ -64,7 +66,7 @@ home: true
       <p>Chaque étape se termine par quelque chose que vous pouvez relire et valider avant de passer à la suivante.</p>
     </div>
     <ol class="steps steps--row">
-      {%- for m in site.data.methode %}
+      {%- for m in site.data.fr.methode %}
       <li class="steps__item">
         <span class="steps__mark{% if forloop.last %} steps__mark--anchor{% endif %}" aria-hidden="true">{% if forloop.last %}{% include anchor.html class="steps__icon" weight=16 %}{% else %}{{ forloop.index }}{% endif %}</span>
         <h3>{{ m.title }}</h3>

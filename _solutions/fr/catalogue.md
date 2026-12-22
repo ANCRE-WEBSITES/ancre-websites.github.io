@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-catalogue
 title: "Catalogue de produits"
 order: 2
 svg: catalogue

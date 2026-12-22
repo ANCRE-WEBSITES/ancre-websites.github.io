@@ -1,0 +1,19 @@
+{%- comment -%}
+  Sélecteur de langue. Chaque page porte « lang » (sa langue) et « ref » (un identifiant commun à ses traductions) :
+  le lien d’une langue pointe vers la page de même « ref » dans cette langue, ou, à défaut, vers l’accueil de cette langue.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
+<nav class="lang" aria-label="{{ ui.lang_aria }}">
+  <ul>
+    {%- for l in site.data.languages %}
+    {%- assign target_url = l.home -%}
+    {%- if page.ref -%}
+      {%- assign hit = site.pages | where: "ref", page.ref | where: "lang", l.code | first -%}
+      {%- unless hit -%}{%- assign hit = site.solutions | where: "ref", page.ref | where: "lang", l.code | first -%}{%- endunless -%}
+      {%- if hit -%}{%- assign target_url = hit.url -%}{%- endif -%}
+    {%- endif %}
+    <li><a href="{{ target_url | relative_url }}" lang="{{ l.code }}" hreflang="{{ l.code }}" aria-label="{{ l.label }}, {{ l.name }}"{% if l.code == lang %} aria-current="true"{% endif %}>{{ l.label }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>

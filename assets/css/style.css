@@ -321,10 +321,15 @@ code {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     "logo cta"
-    "nav nav";
-  align-items: center;
+    "nav lang";
+  align-items: start;
   gap: 0.5rem 1rem;
   padding-block: 1rem 0.75rem;
+}
+
+.site-header__inner > .logo,
+.site-header__inner > .btn {
+  align-self: center;
 }
 
 .site-header .logo {
@@ -369,9 +374,10 @@ code {
 
 @media (min-width: 48em) {
   .site-header__inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "logo nav cta";
-    gap: 2rem;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "logo nav lang cta";
+    align-items: center;
+    gap: 1.5rem;
     padding-block: 1.25rem;
   }
 
@@ -381,6 +387,67 @@ code {
 
   .nav ul {
     margin-inline: 0;
+  }
+}
+
+/* Sélecteur de langue : FR / EN. La langue courante est soulignée en jaune, comme la page courante du menu. */
+.lang {
+  grid-area: lang;
+}
+
+.lang ul {
+  display: flex;
+  margin: 0 -0.5rem 0 0;   /* le texte, pas la case, s’aligne sur le bord de la page */
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .lang ul {
+    margin-right: 0;
+  }
+}
+
+.lang a {
+  display: block;
+  padding: 0.45rem 0.5rem;
+  color: var(--on-ink-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+
+.lang a:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+.lang a[aria-current] {
+  color: var(--on-ink);
+  box-shadow: inset 0 -3px 0 var(--signal);
+}
+
+/* De 360 à 767 px : le sélecteur de langue monte sur la première ligne, entre le logo et le bouton
+   Contact, et le menu occupe toute la largeur de la deuxième ligne (sinon « Site statique » passerait
+   sur une troisième ligne). Sous 360 px, il reste sur la deuxième ligne, à droite du menu. */
+@media (min-width: 22.5em) and (max-width: 47.99em) {
+  .site-header__inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo lang cta"
+      "nav nav nav";
+    column-gap: 0.5rem;
+  }
+
+  .site-header__inner > .lang {
+    align-self: center;
+    justify-self: end;
+  }
+
+  .lang ul {
+    margin-right: 0;
   }
 }
 
@@ -1308,6 +1375,34 @@ h2:hover .anchor-link,
   margin: 0;
   color: var(--steel);
   font-size: 0.9rem;
+}
+
+/* Message d’état de l’envoi (annoncé par les lecteurs d’écran) : vide, il n’occupe aucune place */
+.form__status {
+  margin: 0;
+}
+
+.form__status:not(:empty) {
+  padding: 1rem 1.25rem;
+  background: var(--sea);
+  border-left: 5px solid var(--ink);
+  font-weight: 600;
+}
+
+.form__status--error:not(:empty) {
+  background: var(--paper);
+  border-left-color: var(--alert);
+  color: var(--alert);
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.85; /* le texte « Envoi en cours… » reste lisible (≥ 4,5:1) */
+}
+
+.btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
 }
 
 /* Champ piège pour les robots : invisible, hors de la navigation au clavier */

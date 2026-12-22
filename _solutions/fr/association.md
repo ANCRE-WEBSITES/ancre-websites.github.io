@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-club
 title: "Association ou club"
 order: 7
 svg: association

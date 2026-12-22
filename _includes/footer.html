@@ -1,14 +1,17 @@
-{%- assign solutions = site.solutions | sort: "order" -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
+{%- assign f = ui.footer -%}
+{%- assign solutions = site.solutions | where: "lang", lang | sort: "order" -%}
 <footer class="site-footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a class="logo" href="{{ '/' | relative_url }}" aria-label="Ancre, retour à l’accueil">{% include logo.html %}</a>
-      <p>Création de sites web avec Jekyll : vitrines, catalogues, notices et portfolios.</p>
-      <p><a class="btn btn--primary btn--sm" href="{{ '/contact/' | relative_url }}">Décrire votre projet</a></p>
+      <a class="logo" href="{{ ui.url.home | relative_url }}" aria-label="{{ ui.home_aria }}">{% include logo.html %}</a>
+      <p>{{ f.brand }}</p>
+      <p><a class="btn btn--primary btn--sm" href="{{ ui.url.contact | relative_url }}">{{ f.cta }}</a></p>
     </div>
 
     <div>
-      <h2 class="footer__title">Solutions</h2>
+      <h2 class="footer__title">{{ f.solutions }}</h2>
       <ul class="footer__list">
         {%- for sol in solutions %}
         <li><a href="{{ sol.url | relative_url }}">{{ sol.title }}</a></li>
@@ -17,20 +20,20 @@
     </div>
 
     <div>
-      <h2 class="footer__title">Le site</h2>
+      <h2 class="footer__title">{{ f.site }}</h2>
       <ul class="footer__list">
-        <li><a href="{{ '/methode/' | relative_url }}">Méthode</a></li>
-        <li><a href="{{ '/site-statique/' | relative_url }}">Site statique</a></li>
-        <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
-        <li><a href="{{ '/mentions-legales/' | relative_url }}">Mentions légales</a></li>
+        <li><a href="{{ ui.url.method | relative_url }}">{{ f.method }}</a></li>
+        <li><a href="{{ ui.url.static | relative_url }}">{{ f.static }}</a></li>
+        <li><a href="{{ ui.url.contact | relative_url }}">{{ f.contact }}</a></li>
+        <li><a href="{{ ui.url.legal | relative_url }}">{{ f.legal }}</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
-      <p>© {{ site.time | date: "%Y" }} {{ site.title }}. Site construit avec Jekyll.</p>
-      <p class="footer__proof">Aucun cookie, aucun traceur, aucune ressource externe.<span data-weight hidden> Poids chargé pour afficher cette page : <strong></strong>.</span></p>
+      <p>© {{ site.time | date: "%Y" }} {{ site.title }}. {{ f.built }}</p>
+      <p class="footer__proof">{{ f.proof }}<span data-weight hidden> {{ f.weight }} <strong></strong>.</span></p>
     </div>
   </div>
 </footer>

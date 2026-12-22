@@ -1,0 +1,107 @@
+---
+layout: default
+lang: en
+ref: home
+title: "Website creation with Jekyll"
+description: "Ancre builds business websites, catalogues, manuals and portfolios with Jekyll: fast pages, nothing to keep updating, every file handed over. Describe your project."
+permalink: /en/
+home: true
+---
+{%- assign solutions = site.solutions | where: "lang", "en" | sort: "order" -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 id="hero-title">Websites built to last.</h1>
+      <p class="hero__lead">Ancre builds business websites, catalogues, manuals and portfolios with Jekyll. The pages are ready before anyone visits: they load fast, have nothing to keep updating, and stay yours.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="{{ '/en/contact/' | relative_url }}">Describe your project</a>
+        <a class="hero__link" href="{{ '/en/solutions/' | relative_url }}">See the solutions</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__art" aria-hidden="true">
+    <div class="hero__chain"></div>
+    {% include anchor.html class="hero__anchor" viewbox="0 3 160 187" bar=true %}
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="strengths-title">
+  <div class="container split">
+    <div class="split__head">
+      <h2 id="strengths-title">A site with no parts to wear out</h2>
+      <p>A Jekyll site has no database, no online admin area and no plugins to keep updated. Fewer moving parts, fewer breakdowns.</p>
+      <p><a href="{{ '/en/static-site/' | relative_url }}">Understand what a static site is</a></p>
+    </div>
+    <ul class="facts">
+      {%- for a in site.data.en.avantages %}
+      <li>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sea" aria-labelledby="solutions-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="solutions-title">Pick the starting point closest to your needs</h2>
+      <p>Each solution is a base of pages and sections, then adapted to your activity, your texts and your images.</p>
+    </div>
+    <ul class="tiles">
+      {%- for s in solutions %}
+      {% include solution-card.html solution=s %}
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="{{ '/en/solutions/' | relative_url }}">See each solution in detail</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="method-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="method-title">From first conversation to launch, in five steps</h2>
+      <p>Each step ends with something you can read through and approve before moving on to the next.</p>
+    </div>
+    <ol class="steps steps--row">
+      {%- for m in site.data.en.methode %}
+      <li class="steps__item">
+        <span class="steps__mark{% if forloop.last %} steps__mark--anchor{% endif %}" aria-hidden="true">{% if forloop.last %}{% include anchor.html class="steps__icon" weight=16 %}{% else %}{{ forloop.index }}{% endif %}</span>
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.short }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="more"><a href="{{ '/en/method/' | relative_url }}">See the method in detail</a></p>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="limits-title">
+  <div class="container split">
+    <div class="split__head">
+      <h2 id="limits-title">A static site does not suit everything</h2>
+      <p>If your project falls into one of these cases, it is better to know before starting.</p>
+    </div>
+    <div>
+      <ul class="facts facts--single">
+        <li>
+          <h3>A shop with a basket and payment</h3>
+          <p>A dedicated e-commerce tool is preferable. For a few products, external payment buttons remain possible.</p>
+        </li>
+        <li>
+          <h3>A members-only area</h3>
+          <p>Accounts and private content need a server.</p>
+        </li>
+        <li>
+          <h3>Content that changes by the second</h3>
+          <p>Availability, prices, dashboards: the pages would be out of date as soon as they were built.</p>
+        </li>
+      </ul>
+      <p class="more"><a href="{{ '/en/static-site/' | relative_url }}">What Jekyll does well, and what it does not</a></p>
+    </div>
+  </div>
+</section>
+
+{% include cta-band.html %}

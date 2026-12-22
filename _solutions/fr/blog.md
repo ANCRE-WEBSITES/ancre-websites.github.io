@@ -1,4 +1,6 @@
 ---
+lang: fr
+ref: solution-blog
 title: "Blog et actualités"
 order: 6
 svg: blog

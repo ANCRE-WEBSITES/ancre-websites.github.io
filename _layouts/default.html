@@ -1,16 +1,19 @@
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign ui = site.data[lang].ui -%}
+{%- assign access_key = site.contact.access_key | default: "REMPLACER" -%}
 {%- assign unconfigured = false -%}
-{%- if site.url contains "example" or site.contact.form_action contains "REMPLACER" -%}{%- assign unconfigured = true -%}{%- endif -%}
+{%- if site.url contains "example" or access_key contains "REMPLACER" -%}{%- assign unconfigured = true -%}{%- endif -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'fr' }}">
+<html lang="{{ lang }}">
 <head>
 {% include head.html %}
 </head>
-<body>
-<a class="skip-link" href="#contenu">Aller au contenu</a>
+<body data-i18n="{{ ui.js | jsonify | escape }}">
+<a class="skip-link" href="#main">{{ ui.skip }}</a>
 {% include banner.html %}
 {% include header.html %}
 
-<main id="contenu" tabindex="-1">
+<main id="main" tabindex="-1">
 {{ content }}
 </main>
 
