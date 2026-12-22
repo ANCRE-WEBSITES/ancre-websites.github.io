@@ -1,25 +1,33 @@
 {%- comment -%}
   Formulaire de contact, commun aux deux langues. Les messages sont reçus par Web3Forms (https://web3forms.com) :
   la clé d’accès est dans _config.yml (rubrique « contact »), l’adresse de réception reste enregistrée chez Web3Forms
-  et n’apparaît jamais sur le site. Avec JavaScript, main.js envoie le formulaire sans quitter la page ;
-  sans JavaScript, le navigateur envoie le formulaire lui-même, puis Web3Forms renvoie vers la page de remerciement (champ « redirect »).
+  et n’apparaît jamais sur le site.
+  Vérification anti-robot (contact.captcha dans _config.yml) : la case hCaptcha s’affiche dans <div class="h-captcha">.
+  Le script de Web3Forms n’est pas chargé avec la page : main.js l’ajoute au premier clic ou à la première frappe dans
+  le formulaire (adresse dans data-captcha-src). Ce formulaire a donc besoin de JavaScript : le bouton reste inactif
+  sans lui, et le bloc noscript l’explique. Avec contact.captcha: false, le formulaire fonctionne aussi sans JavaScript
+  (le navigateur l’envoie lui-même, puis Web3Forms renvoie vers la page de remerciement : champ « redirect »).
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign ui = site.data[lang].ui -%}
 {%- assign f = ui.form -%}
 {%- assign solutions = site.solutions | where: "lang", lang | sort: "order" -%}
 {%- assign access_key = site.contact.access_key | default: "REMPLACER" -%}
+{%- assign captcha = true -%}
+{%- if site.contact.captcha == false -%}{%- assign captcha = false -%}{%- endif -%}
 {%- if jekyll.environment != "production" and access_key contains "REMPLACER" %}
 <p class="notice">{{ f.notice }}</p>
 {%- endif %}
 <p class="form__legend">{{ f.legend }}</p>
 
-<form class="form" id="contact-form" action="{{ site.contact.form_action }}" method="POST" accept-charset="utf-8" data-thanks="{{ ui.url.thanks | relative_url }}">
+<form class="form" id="contact-form" action="{{ site.contact.form_action }}" method="POST" accept-charset="utf-8" data-thanks="{{ ui.url.thanks | relative_url }}"{% if captcha %} data-captcha-src="{{ site.contact.captcha_script | default: 'https://web3forms.com/client/script.js' }}"{% endif %}>
   <input type="hidden" name="access_key" value="{{ access_key }}">
   <input type="hidden" name="subject" value="{{ f.subject }}">
   <input type="hidden" name="from_name" value="{{ f.from_name }}">
   <input type="hidden" name="language" value="{{ lang }}">
+  {%- unless captcha %}
   <input type="hidden" name="redirect" value="{{ ui.url.thanks | absolute_url }}">
+  {%- endunless %}
   <p class="hp" aria-hidden="true"><label>{{ f.honeypot }}<input type="checkbox" name="botcheck" tabindex="-1"></label></p>
 
   <div class="form__row">
@@ -55,8 +63,15 @@
     <p class="field__hint" id="message-hint">{{ f.hint }}</p>
   </div>
 
-  <p class="form__legal">{{ f.legal }} <a href="{{ ui.url.legal | append: '#' | append: f.legal_anchor | relative_url }}">{{ f.legal_link }}</a>.</p>
+  {%- if captcha %}
+  <div class="h-captcha" data-captcha="true" data-lang="{{ lang }}"></div>
+  {%- endif %}
 
-  <div><button class="btn btn--primary btn--lg" type="submit">{{ f.submit }}</button></div>
+  <p class="form__legal">{% if captcha %}{{ f.legal_captcha }}{% else %}{{ f.legal }}{% endif %} <a href="{{ ui.url.legal | append: '#' | append: f.legal_anchor | relative_url }}">{{ f.legal_link }}</a>.</p>
+
+  {%- if captcha %}
+  <noscript><p class="notice">{{ f.nojs }}</p></noscript>
+  {%- endif %}
+  <div><button class="btn btn--primary btn--lg" type="submit"{% if captcha %} disabled{% endif %}>{{ f.submit }}</button></div>
   <p class="form__status" id="form-status" role="status"></p>
 </form>

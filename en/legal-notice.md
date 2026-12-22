@@ -14,6 +14,8 @@ no_cta: true
 {%- assign d = s.legal_updated | date: "%-d" -%}
 {%- assign m = s.legal_updated | date: "%-m" | minus: 1 -%}
 {%- assign y = s.legal_updated | date: "%Y" -%}
+{%- assign captcha = true -%}
+{%- if site.contact.captcha == false -%}{%- assign captcha = false -%}{%- endif -%}
 
 *This English text is a translation of the French legal notice (“<span lang="fr">mentions légales</span>”), which is the reference version. Last updated: {{ d }} {{ t.months[m] }} {{ y }}*
 
@@ -54,6 +56,8 @@ The information published on this site is given for guidance and may be changed 
 
 The data entered in the contact form (name, email address, company or organisation, type of site, message) is used only to reply to your request and, if a project follows, to manage it. The data controller is the publisher of the site.
 
+{% if captcha %}**Anti-bot check.** Sending the form is protected by hCaptcha, a service of Intuition Machines, Inc. (United States) provided through Web3Forms. It loads only when you start filling in the form. To tell visitors from robots, it analyses technical data about your browsing (IP address, interactions with the page, browser characteristics); according to its privacy policy, this data is processed in the United States. The publisher of the site does not receive this data. See the <a href="https://www.hcaptcha.com/privacy" rel="noopener">hCaptcha privacy policy</a>.{% endif %}
+
 - **Recipients**: the publisher and its form-handling provider, {{ l.form_processor.en }}, which acts as a processor and may process this data outside the European Union.
 - **Retention**: the time needed to deal with your request, then three years at most after the last exchange. The form provider may keep a copy, for a period that is limited in the service settings.
 - **Your rights**: access, rectification, erasure, restriction, objection and portability. To exercise them, write to the publisher through the [contact form]({{ '/en/contact/' | relative_url }}).
@@ -61,6 +65,8 @@ The data entered in the contact form (name, email address, company or organisati
 
 ## 6. Cookies and audience measurement {#cookies}
 
-This site uses no cookies and no audience-measurement tool. Fonts are hosted on the site itself: no resource is loaded from an external service.
+This site uses no cookies and no audience-measurement tool. Fonts are hosted on the site itself: {% if captcha %}when a page opens, {% endif %}no resource is loaded from an external service.
+
+{% if captcha %}One exception: on the contact page, the hCaptcha anti-bot check loads when you start filling in the form. It is served by Web3Forms and hCaptcha, which may store cookies or technical identifiers on your device that it needs in order to work (for example <code>hmt_id</code>). As long as you do not fill in the form, nothing is loaded.{% endif %}
 
 When you send the contact form, your information is passed to the form service named above, which applies its own privacy policy.

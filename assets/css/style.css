@@ -1294,6 +1294,16 @@ h2:hover .anchor-link,
   max-width: 40rem;
 }
 
+/* Vérification anti-robot : la case est insérée par hCaptcha au premier remplissage ;
+   tant que le conteneur est vide, il ne prend aucune place. */
+.h-captcha {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.h-captcha:empty {
+  display: none;
+}
+
 .form__legend {
   max-width: 40rem;
   margin: 0 0 1.5rem;

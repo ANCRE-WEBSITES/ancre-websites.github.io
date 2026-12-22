@@ -1,6 +1,8 @@
 {%- assign lang = page.lang | default: site.lang -%}
 {%- assign ui = site.data[lang].ui -%}
 {%- assign f = ui.footer -%}
+{%- assign captcha = true -%}
+{%- if site.contact.captcha == false -%}{%- assign captcha = false -%}{%- endif -%}
 {%- assign solutions = site.solutions | where: "lang", lang | sort: "order" -%}
 <footer class="site-footer">
   <div class="container footer__grid">
@@ -33,7 +35,7 @@
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
       <p>© {{ site.time | date: "%Y" }} {{ site.title }}. {{ f.built }}</p>
-      <p class="footer__proof">{{ f.proof }}<span data-weight hidden> {{ f.weight }} <strong></strong>.</span></p>
+      <p class="footer__proof">{% if captcha and page.ref == "contact" %}{{ f.proof_captcha }}{% else %}{{ f.proof }}{% endif %}<span data-weight hidden> {{ f.weight }} <strong></strong>.</span></p>
     </div>
   </div>
 </footer>

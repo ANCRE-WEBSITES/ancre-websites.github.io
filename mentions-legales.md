@@ -14,6 +14,8 @@ no_cta: true
 {%- assign d = s.legal_updated | date: "%-d" -%}
 {%- assign m = s.legal_updated | date: "%-m" | minus: 1 -%}
 {%- assign y = s.legal_updated | date: "%Y" -%}
+{%- assign captcha = true -%}
+{%- if site.contact.captcha == false -%}{%- assign captcha = false -%}{%- endif -%}
 
 *Dernière mise à jour : {% if d == "1" %}1er{% else %}{{ d }}{% endif %} {{ t.months[m] }} {{ y }}*
 
@@ -54,6 +56,8 @@ Les informations publiées sur ce site sont données à titre indicatif et peuve
 
 Les données saisies dans le formulaire de contact (nom, adresse e-⁠mail, entreprise ou organisation, type de site, message) sont utilisées uniquement pour répondre à votre demande et, si un projet en découle, en assurer le suivi. Le responsable du traitement est l’éditeur du site.
 
+{% if captcha %}**Vérification anti-robot.** L’envoi du formulaire est protégé par hCaptcha, un service de la société Intuition Machines, Inc. (États-Unis), mis à disposition par Web3Forms. Il ne se charge que lorsque vous commencez à remplir le formulaire. Pour distinguer un visiteur d’un robot, il analyse des données techniques sur votre navigation (adresse IP, interactions avec la page, caractéristiques du navigateur) ; selon sa politique de confidentialité, ces données sont traitées aux États-Unis. L’éditeur du site ne reçoit pas ces données. Voir la <a href="https://www.hcaptcha.com/privacy" rel="noopener">politique de confidentialité de hCaptcha</a>.{% endif %}
+
 - **Destinataires** : l’éditeur et son prestataire de gestion de formulaires, {{ l.form_processor.fr }}, qui agit en qualité de sous-traitant et peut traiter ces données hors de l’Union européenne.
 - **Durée de conservation** : le temps nécessaire au traitement de votre demande, puis trois ans au plus après le dernier échange. Le prestataire de formulaires peut en conserver une copie, dont la durée est limitée dans les réglages du service.
 - **Vos droits** : accès, rectification, effacement, limitation, opposition et portabilité. Pour les exercer, écrivez à l’éditeur par le [formulaire de contact]({{ '/contact/' | relative_url }}).
@@ -61,6 +65,8 @@ Les données saisies dans le formulaire de contact (nom, adresse e-⁠mail, entr
 
 ## 6. Cookies et mesure d’audience {#cookies}
 
-Ce site n’utilise aucun cookie et aucun outil de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même : aucune ressource n’est chargée depuis un service externe.
+Ce site n’utilise aucun cookie et aucun outil de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même : {% if captcha %}à l’ouverture d’une page, {% endif %}aucune ressource n’est chargée depuis un service externe.
+
+{% if captcha %}Une exception : sur la page de contact, la vérification anti-robot hCaptcha se charge lorsque vous commencez à remplir le formulaire. Elle est servie par Web3Forms et par hCaptcha, qui peuvent enregistrer sur votre appareil des cookies ou des identifiants techniques nécessaires à son fonctionnement (par exemple <code>hmt_id</code>). Tant que vous ne remplissez pas le formulaire, rien n’est chargé.{% endif %}
 
 Lorsque vous envoyez le formulaire de contact, vos informations sont transmises au service de formulaire indiqué ci-dessus, qui applique sa propre politique de confidentialité.

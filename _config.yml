@@ -28,6 +28,10 @@ baseurl: ""
 contact:
   form_action: "https://api.web3forms.com/submit"
   access_key: "d8646991-5112-41a1-a6ca-8b1bdf957a55"
+  # Vérification anti-robot hCaptcha, fournie par Web3Forms. Ce réglage doit rester identique à celui du
+  # tableau de bord Web3Forms (option « hCaptcha »). Si vous la désactivez là-bas, mettez false ici.
+  captcha: true
+  captcha_script: "https://web3forms.com/client/script.js"
 
 # --- Génération ----------------------------------------------------------------
 markdown: kramdown

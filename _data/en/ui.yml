@@ -49,6 +49,7 @@ footer:
   built: "Built with Jekyll."
   proof: "No cookies, no trackers, no external resources."
   weight: "Weight loaded to display this page:"
+  proof_captcha: "No cookies or trackers when this page opens. The form’s anti-bot check (hCaptcha) loads only when you start filling it in."
 
 solution:
   for: "Who it is for"
@@ -85,6 +86,8 @@ form:
   subject: "New enquiry via the Ancre website"
   from_name: "Ancre website"
   honeypot: "Do not tick this box"
+  legal_captcha: "The information you enter is used only to reply to your request and, if a project follows, to manage it. An anti-bot check (hCaptcha) loads as soon as you start filling in this form. To find out more about how your data is processed and about your rights, read the"
+  nojs: "This form needs JavaScript for its anti-bot check. Turn JavaScript on in your browser, then reload the page."
 
 # Legal notice: text shown when a field of _data/site.yml is empty
 legal:
@@ -107,3 +110,7 @@ js:
   error: "The message could not be sent. Your details are still in the form: please try again in a moment."
   error_network: "The message could not be sent: the connection seems to be interrupted. Your details are still in the form: please try again once you are back online."
   error_rate: "Too many submissions in a short time. Please wait a few minutes, then try again."
+  captcha: "Confirm that you are not a robot by ticking the verification box, then send again."
+  captcha_wait: "The anti-bot check is loading. When the box appears, tick it, then send again."
+  captcha_load: "The anti-bot check could not be displayed. A blocking extension or your browser’s tracking protection may be stopping it: allow it for this site, or try another browser. Copy your message before reloading the page."
+  unsupported: "This browser is too old to send the form. Please use an up-to-date version of your browser."

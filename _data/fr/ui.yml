@@ -49,6 +49,7 @@ footer:
   built: "Site construit avec Jekyll."
   proof: "Aucun cookie, aucun traceur, aucune ressource externe."
   weight: "Poids chargé pour afficher cette page :"
+  proof_captcha: "Aucun cookie ni traceur à l’ouverture de cette page. La vérification anti-robot du formulaire (hCaptcha) ne se charge que lorsque vous commencez à le remplir."
 
 solution:
   for: "Pour qui"
@@ -85,6 +86,8 @@ form:
   subject: "Nouvelle demande via le site Ancre"
   from_name: "Site Ancre"
   honeypot: "Ne pas cocher cette case"
+  legal_captcha: "Les informations saisies servent uniquement à répondre à votre demande et, si un projet en découle, à le suivre. Une vérification anti-robot (hCaptcha) se charge dès que vous commencez à remplir ce formulaire. Pour en savoir plus sur le traitement de vos données et sur vos droits, consultez les"
+  nojs: "Ce formulaire a besoin de JavaScript pour la vérification anti-robot. Activez JavaScript dans votre navigateur, puis rechargez la page."
 
 # Mentions légales : texte affiché quand un champ de _data/site.yml est vide
 legal:
@@ -107,3 +110,7 @@ js:
   error: "Le message n’a pas pu être envoyé. Vos informations sont toujours dans le formulaire : réessayez dans un instant."
   error_network: "Le message n’a pas pu être envoyé : la connexion semble interrompue. Vos informations sont toujours dans le formulaire : réessayez dès que la connexion est rétablie."
   error_rate: "Trop d’envois en peu de temps. Patientez quelques minutes, puis réessayez."
+  captcha: "Confirmez que vous n’êtes pas un robot en cochant la case de vérification, puis envoyez à nouveau."
+  captcha_wait: "La vérification anti-robot se charge. Quand la case apparaît, cochez-la, puis envoyez à nouveau."
+  captcha_load: "La vérification anti-robot n’a pas pu s’afficher. Une extension ou la protection contre le pistage de votre navigateur la bloque peut-être : autorisez-la pour ce site, ou essayez un autre navigateur. Copiez votre message avant de recharger la page."
+  unsupported: "Ce navigateur est trop ancien pour envoyer le formulaire. Utilisez une version à jour de votre navigateur."

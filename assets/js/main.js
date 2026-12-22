@@ -1,11 +1,13 @@
 /* ==========================================================================
    ANCRE : petits compléments facultatifs.
-   Le site fonctionne entièrement sans ce fichier ; il ajoute seulement :
+   Le site fonctionne sans ce fichier, sauf le formulaire de contact quand la vérification
+   anti-robot est activée (réglage contact.captcha) : elle a besoin de JavaScript. Il ajoute :
      1. la présélection du type de site dans le formulaire (?solution=blog)
      2. un lien « # » sur les titres de section, pour partager un passage précis
      3. l’affichage du poids réel de la page, dans le pied de page
      4. l’accès au clavier des tableaux qui défilent sur un écran étroit
-     5. l’envoi du formulaire de contact sans quitter la page
+     5. l’envoi du formulaire de contact sans quitter la page, et le chargement différé
+        de sa vérification anti-robot (hCaptcha, fournie par Web3Forms)
    Les textes affichés par ce fichier (français ou anglais) viennent de la page :
    ils sont lus dans l’attribut data-i18n de <body>, rempli depuis _data/<langue>/ui.yml.
    ========================================================================== */
@@ -126,11 +128,16 @@
   }
 
   /* 5. Formulaire de contact : envoi sans quitter la page --------------------------
-     Les messages sont reçus par Web3Forms. Sans JavaScript (ou avec un très vieux
-     navigateur), le formulaire part normalement et Web3Forms renvoie vers la page de
-     remerciement indiquée par le champ caché « redirect ». Avec JavaScript, la réponse
-     est lue ici : en cas de succès on ouvre la page de remerciement (data-thanks),
-     sinon un message d’erreur s’affiche et le texte saisi reste dans le formulaire. */
+     Les messages sont reçus par Web3Forms. Avec la vérification anti-robot hCaptcha
+     (réglage contact.captcha de _config.yml), rien n’est chargé chez un tiers tant que
+     le visiteur n’a pas commencé à remplir le formulaire : au premier clic ou à la
+     première frappe, le script de Web3Forms (adresse dans data-captcha-src) est ajouté
+     à la page ; il fait apparaître la case dans <div class="h-captcha"> et y place le
+     jeton de vérification (champ « h-captcha-response »), qui part avec le message.
+     La réponse de Web3Forms est lue ici : en cas de succès on ouvre la page de
+     remerciement (data-thanks), sinon un message s’affiche, la case est remise à zéro
+     et le texte saisi reste dans le formulaire. Sans réglage captcha, le formulaire
+     part aussi sans JavaScript (champ caché « redirect »). */
   var form = document.getElementById("contact-form");
   var canSend =
     form &&
@@ -139,10 +146,75 @@
     window.FormData &&
     typeof FormData.prototype["delete"] === "function";
 
+  var captchaBox = form ? form.querySelector(".h-captcha") : null;
+  var captchaSrc = form ? form.getAttribute("data-captcha-src") : null;
+  var captchaOn = !!(captchaBox && captchaSrc);
+  var captchaState = "idle"; /* idle, loading, loaded ou failed */
+  var captchaLoadedAt = 0;
+
+  var loadCaptcha = function () {
+    if (!captchaOn || captchaState !== "idle") {
+      return;
+    }
+    captchaState = "loading";
+    /* Sur un écran très étroit, la case normale (303 px) déborderait : version compacte. */
+    if (form.clientWidth && form.clientWidth < 310) {
+      captchaBox.setAttribute("data-size", "compact");
+    }
+    var script = document.createElement("script");
+    script.src = captchaSrc;
+    script.async = true;
+    script.onload = function () {
+      captchaState = "loaded";
+      captchaLoadedAt = Date.now();
+    };
+    script.onerror = function () {
+      captchaState = "failed";
+    };
+    document.body.appendChild(script);
+  };
+
+  /* Jeton du visiteur : null si la case n’est pas (encore) affichée, "" si elle n’est pas cochée. */
+  var captchaToken = function () {
+    var field = form.querySelector('[name="h-captcha-response"]');
+    return field ? field.value : null;
+  };
+
+  /* Un jeton ne sert qu’une fois : après un échec, la case revient à zéro. */
+  var resetCaptcha = function () {
+    if (captchaOn && window.hcaptcha && typeof window.hcaptcha.reset === "function") {
+      try {
+        window.hcaptcha.reset();
+      } catch (e) {
+        /* la case reviendra à zéro au rechargement de la page */
+      }
+    }
+  };
+
+  if (form && !canSend && captchaOn) {
+    var note = document.getElementById("form-status");
+    if (note) {
+      note.className = "form__status form__status--error";
+      note.textContent = say(
+        "unsupported",
+        "Ce navigateur est trop ancien pour envoyer le formulaire. Utilisez une version \u00E0 jour de votre navigateur."
+      );
+    }
+  }
+
   if (canSend) {
     var box = document.getElementById("form-status");
     var button = form.querySelector('button[type="submit"]');
     var buttonLabel = button ? button.textContent : "";
+
+    if (captchaOn) {
+      if (button) {
+        button.disabled = false; /* inactif dans le HTML tant que ce script n’a pas pris le relais */
+      }
+      form.addEventListener("focusin", loadCaptcha);
+      form.addEventListener("input", loadCaptcha);
+      form.addEventListener("change", loadCaptcha);
+    }
 
     var show = function (text, isError) {
       if (!box) {
@@ -164,6 +236,7 @@
       if (detail && window.console && console.warn) {
         console.warn("Web3Forms : " + detail);
       }
+      resetCaptcha();
       release();
       show(
         say(key, "Le message n\u2019a pas pu \u00EAtre envoy\u00E9. R\u00E9essayez dans un instant."),
@@ -178,6 +251,7 @@
         window.location.assign(thanks);
       } else {
         form.reset();
+        resetCaptcha();
         release();
       }
     };
@@ -191,6 +265,40 @@
         return;
       }
       if (button && button.disabled) {
+        return;
+      }
+
+      /* Vérification anti-robot : sans jeton, Web3Forms refuserait le message. */
+      if (captchaOn && !captchaToken()) {
+        loadCaptcha(); /* remplissage automatique du navigateur : aucun champ n’a pris le focus */
+        if (captchaToken() === "") {
+          show(
+            say(
+              "captcha",
+              "Confirmez que vous n\u2019\u00EAtes pas un robot en cochant la case de v\u00E9rification, puis envoyez \u00E0 nouveau."
+            ),
+            true
+          );
+        } else if (
+          captchaState === "failed" ||
+          (captchaState === "loaded" && Date.now() - captchaLoadedAt > 6000)
+        ) {
+          show(
+            say(
+              "captcha_load",
+              "La v\u00E9rification anti-robot n\u2019a pas pu s\u2019afficher. Une extension ou la protection contre le pistage de votre navigateur la bloque peut-\u00EAtre : autorisez-la pour ce site, ou essayez un autre navigateur. Copiez votre message avant de recharger la page."
+            ),
+            true
+          );
+        } else {
+          show(
+            say(
+              "captcha_wait",
+              "La v\u00E9rification anti-robot se charge. Quand la case appara\u00EEt, cochez-la, puis envoyez \u00E0 nouveau."
+            ),
+            false
+          );
+        }
         return;
       }
 
@@ -232,7 +340,15 @@
             if (result.ok && result.json && result.json.success === true) {
               succeed();
             } else {
-              fail(result.status === 429 ? "error_rate" : "error", result.json);
+              /* 429 : trop d’envois ; message citant le captcha : jeton refusé ou expiré */
+              var why = (result.json && result.json.message) || "";
+              var key = "error";
+              if (result.status === 429) {
+                key = "error_rate";
+              } else if (captchaOn && /captcha/i.test(why)) {
+                key = "captcha";
+              }
+              fail(key, result.json);
             }
           },
           function () {
